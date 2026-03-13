@@ -97,6 +97,14 @@ Stop the container, delete `/config/nudgarr-config.json` and `/config/nudgarr.db
 
 ---
 
+## Instances
+
+### I deleted an instance but its history is still showing
+
+Deleting an instance removes it from sweeps and health checks but does not remove its historical data. Search history and confirmed imports are kept in the database. To remove the data, use **Clear History** and **Clear Imports** in the Advanced tab for a clean slate.
+
+---
+
 ## Upgrades
 
 ### I upgraded and now Nudgarr shows the What's New modal
