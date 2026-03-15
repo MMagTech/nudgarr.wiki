@@ -39,6 +39,10 @@ Check **Settings → Instances**, edit the affected instance, and verify the URL
 
 You can, but it isn't useful — Nudgarr will process it twice per sweep, potentially searching the same items from two passes. Use multiple instances when you have genuinely separate arr installs (e.g. a main library and a 4K library).
 
+### I enabled Per-Instance Overrides but my instances still seem to use the same settings
+
+Overrides only take effect once you Apply them on each instance. Open the **Overrides** tab on desktop or rotate to landscape on mobile, select the instance, set your values, and click **Apply**.
+
 ### I disabled an instance but Nudgarr still searches it
 
 Disabled instances are skipped in sweeps and health checks. Check the toggle state in the Instances tab. If the toggle appears on but the instance should be disabled, try toggling it off and saving again.
