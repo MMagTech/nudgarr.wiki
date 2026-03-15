@@ -73,6 +73,7 @@ Backlog settings control the optional missing-content search. Disabled by defaul
 
 | Setting | Default | Description |
 |---------|---------|-------------|
+| **Per-Instance Overrides** | Off | Enables independent search settings per instance. When on, an Overrides tab appears in the main navigation. See [Per-Instance Overrides](Per-Instance-Overrides) for full details. |
 | **Batch Size** | `1` | Number of items sent in a single search API call. Increasing this reduces the number of API calls but may exceed indexer limits. |
 | **Sleep (seconds)** | `5` | Fixed wait between batches during a sweep. |
 | **Jitter (seconds)** | `2` | Random additional wait added on top of sleep, up to this value. Helps avoid predictable API timing patterns. |

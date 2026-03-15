@@ -24,6 +24,7 @@ Nudgarr respects your indexers. Searches are rate-limited by configurable cooldo
 | [Setup & Configuration](Setup-and-Configuration) | Docker Compose, environment variables, first run |
 | [Settings Reference](Settings-Reference) | Every setting explained |
 | [How Nudgarr Works](How-Nudgarr-Works) | Sweep lifecycle, cooldowns, scheduling |
+| [Per-Instance Overrides](Per-Instance-Overrides) | Independent settings per instance for multi-instance setups |
 | [Radarr & Sonarr Backlog](Radarr-and-Sonarr-Backlog) | Backlog Nudge feature in depth |
 | [Exclusions](Exclusions) | Excluding titles from future searches |
 | [Notifications (Apprise)](Notifications) | Push notification setup and supported services |
@@ -36,7 +37,7 @@ Nudgarr respects your indexers. Searches are rate-limited by configurable cooldo
 
 | | |
 |---|---|
-| **Current version** | v3.1.0 |
+| **Current version** | v4.0.0 |
 | **Docker Hub** | `mmagtech/nudgarr:latest` |
 | **GHCR** | `ghcr.io/mmagtech/nudgarr:latest` |
 | **Default port** | 8085 |

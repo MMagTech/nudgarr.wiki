@@ -47,7 +47,7 @@ To send notifications to more than one service, enter each URL on a separate lin
 
 | Trigger | Default | What it sends |
 |---------|---------|---------------|
-| **Sweep Complete** | On | A summary after each sweep: number of items searched and number skipped due to cooldown |
+| **Sweep Complete** | On | A summary after each sweep showing results per instance. Instances that searched nothing are omitted. Instances with notifications disabled via Per-Instance Override are silently skipped. |
 | **Import Confirmed** | On | A message when a confirmed import is detected, including the title, type (Movie/Episode), and instance name |
 | **Error** | On | A message when a sweep or instance error occurs |
 
@@ -59,7 +59,8 @@ Each trigger can be toggled independently.
 
 ```
 Nudgarr — Sweep Complete
-3 items searched, 7 skipped due to cooldown.
+Radarr-Main — 3 Searched (Cutoff)
+Sonarr-Main — 2 Searched (1 Cutoff, 1 Backlog)
 ```
 
 ## Import Confirmed message format

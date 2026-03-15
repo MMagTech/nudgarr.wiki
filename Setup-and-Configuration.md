@@ -123,9 +123,13 @@ docker compose pull
 docker compose up -d
 ```
 
-### Upgrading from v3.0.0 or earlier
+### Upgrading to v4.0.0
 
-All history, stats, and exclusions move to the SQLite database in v3.1.0. Existing JSON files (`nudgarr-stats.json`, `nudgarr-state.json`, `nudgarr-exclusions.json`) are migrated automatically on first start. The original files are left in place and can be removed once you're satisfied with the upgrade.
+No config changes required. No data migration needed. Pull the new image and restart.
+
+### Upgrading from v3.1.x or earlier
+
+Upgrade to v3.2.0 first, then to v4.0.0. The SQLite migration that moves data from legacy JSON files ran in v3.1.0 and v3.2.0. v4.0.0 assumes all installs are already on the current schema — direct upgrades from pre-v3.2.0 installs are not supported and data will not be migrated automatically.
 
 ### Upgrading from v2.x
 

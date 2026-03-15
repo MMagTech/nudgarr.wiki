@@ -115,6 +115,10 @@ Deleting an instance removes it from sweeps and health checks but does not remov
 
 This is expected behaviour. The What's New modal appears once after an upgrade when the version has changed. It can be dismissed and will not appear again until the next version.
 
+### Why did the UI stop working after upgrading to v4.0.0?
+
+Hard refresh your browser (Ctrl+Shift+R / Cmd+Shift+R). v4.0.0 moved JS and CSS from inline in `ui.html` to separate static files. Browsers with a cached copy of the old `ui.html` may load stale JavaScript against the new HTML shell until the cache is cleared.
+
 ### I upgraded from v3.0.0 and my history is missing
 
-History migration from JSON to SQLite runs automatically on first start after upgrading to v3.1.0. Check the container logs for migration output. If migration did not run, ensure the old JSON files (`nudgarr-stats.json`, `nudgarr-state.json`, `nudgarr-exclusions.json`) are present in `/config` and restart the container.
+This migration ran automatically when upgrading to v3.1.0 or v3.2.0. If you are running v4.0.0 and arrived here from a pre-v3.1.0 install without going through v3.2.0 first, the migration code is no longer present — you will need to start fresh or restore from a backup. Upgrades from pre-v3.1.0 installs should go via v3.2.0 before upgrading to v4.0.0.

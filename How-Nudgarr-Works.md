@@ -104,7 +104,6 @@ The Sweep tab shows a live view of the current or most recent sweep. For each en
 |------|---------|
 | **Cutoff Unmet** | Total items in the Wanted → Cutoff Unmet list |
 | **On Cooldown** | Items skipped because they were searched too recently |
-| **Queued** | Items skipped because they are already in the download queue |
 | **Searched** | Items Nudgarr sent a search request for this run |
 
 The run indicator light blinks while a sweep is in progress and turns solid green when it completes (including all history writes).
