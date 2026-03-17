@@ -43,6 +43,9 @@ A random additional delay added on top of the sleep between batches. Prevents Nu
 **Max per Run**
 The maximum number of items Nudgarr will search in a single sweep for a given type. **Max Movies per Run** applies to Cutoff Unmet movies; **Max Episodes per Run** applies to Cutoff Unmet episodes. **Missing Max** applies separately to Backlog searches.
 
+**Minimum Availability**
+A Radarr concept — each movie has a configured availability threshold (Announced, In Cinemas, Released, or Pre-DB). Nudgarr checks Radarr's `isAvailable` flag before sweeping a movie and silently skips it if the threshold has not been reached. This prevents searching for content that isn't yet obtainable. Applies to both Cutoff Unmet and Backlog sweeps. Sonarr has no equivalent concept.
+
 **Missing Added Days**
 A Backlog Nudge filter. Only items added to the library at least this many days ago are eligible for backlog searches. Gives your RSS feed a window to grab new releases naturally before Nudgarr steps in. `0` disables the filter.
 
