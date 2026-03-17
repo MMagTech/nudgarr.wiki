@@ -23,13 +23,9 @@ The most common way to add an exclusion is directly from History:
 3. Click the **⊘** icon in that row
 4. The title is immediately added to the exclusions list
 
-### From the Exclusions bottom sheet (mobile)
+### From the History tab (mobile)
 
-On mobile, the fourth tab in the bottom nav opens the Exclusions bottom sheet:
-
-1. Tap **Exclusions** in the nav bar
-2. Tap **Add from History** to see recently searched titles
-3. Tap the **+** button next to any title to exclude it
+On mobile, open the **History** tab from the bottom nav, then tap **Add** in the inner tab bar to see recently searched titles. Tap the **+** button next to any title to exclude it.
 
 ---
 
@@ -39,9 +35,9 @@ On mobile, the fourth tab in the bottom nav opens the Exclusions bottom sheet:
 
 Open the **Advanced** tab and find the Exclusions section. Each excluded title has a **Remove** button. Removing it immediately makes the title eligible for future sweeps.
 
-### Mobile
+### Removing exclusions — Mobile
 
-In the Exclusions bottom sheet, the **Excluded** inner tab lists all active exclusions. Each has a **Remove** button. The row fades and collapses before the removal is confirmed.
+In the **History** tab, tap **Excluded** in the inner tab bar to see all active exclusions. Each title has a **Remove** button. The row fades and collapses before the removal is confirmed.
 
 ---
 
