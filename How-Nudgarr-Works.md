@@ -11,12 +11,13 @@ A **sweep** is one full pass across all enabled instances. Nudgarr runs sweeps o
 1. Fetches the Cutoff Unmet list from each instance
 2. Filters out excluded titles and items already in the download queue
 3. Checks Radarr availability thresholds — movies that haven't reached their minimum availability are skipped
-4. Applies cooldown — skips anything searched too recently
-5. Picks up to the configured maximum from the eligible items
-6. Sends search requests to the arr app in batches
-7. Records each search in History with a timestamp
-8. Repeats for Backlog Nudges (if enabled)
-9. After the sweep completes, the import check loop polls independently to confirm successful downloads
+4. Applies tag and quality profile filters — items matching an excluded tag or profile are skipped
+5. Applies cooldown — skips anything searched too recently
+6. Picks up to the configured maximum from the eligible items
+7. Sends search requests to the arr app in batches
+8. Records each search in History with a timestamp
+9. Repeats for Backlog Nudges (if enabled)
+10. After the sweep completes, the import check loop polls independently to confirm successful downloads
 
 ---
 
@@ -50,23 +51,29 @@ Nudgarr fetches the current download queue from each instance and removes any it
 
 For Radarr instances, Nudgarr checks each movie's `isAvailable` flag before including it in the sweep. Movies that haven't reached their minimum availability threshold — as configured in Radarr — are silently skipped. Nudgarr resolves availability from `physicalRelease → digitalRelease → inCinemas` in that order. This applies to both Cutoff Unmet and Backlog sweeps. Sonarr has no equivalent concept.
 
-### Step 5 — Apply cooldown
+### Step 5 — Tag and quality profile filters
+
+If the instance has any excluded tags or excluded quality profiles configured in the Filters tab, Nudgarr removes items that match before cooldown runs. Items are checked against the excluded tag set first, then the excluded profile set — each match is logged independently at debug level. Filtered items are never counted against the run's maximum and do not appear in History.
+
+See [Tag & Quality Profile Filters](Tag-and-Quality-Profile-Filters) for full details.
+
+### Step 6 — Apply cooldown
 
 Each item that has been searched before has a timestamp in the database. If that timestamp is within the configured **Cooldown** window, the item is skipped. The Sweep tab shows the count of items skipped for this reason in the **On Cooldown** stat.
 
-### Step 6 — Pick items
+### Step 7 — Pick items
 
 From the eligible items (not excluded, not queued, not on cooldown), Nudgarr picks up to **Max per Run** according to the configured **Sample Mode** — random, alphabetical, oldest added, or newest added.
 
-### Step 7 — Search
+### Step 8 — Search
 
 Nudgarr sends the selected items to the arr app's search endpoint in batches of **Batch Size**. Between batches it waits `sleep_seconds` plus a random amount up to `jitter_seconds`. This pacing prevents hammering indexers.
 
-### Step 8 — Record history
+### Step 9 — Record history
 
 Every searched item is recorded in the SQLite database with the sweep type (Cutoff or Backlog), instance name, title, and timestamp. This record is what drives the cooldown check on future sweeps.
 
-### Step 9 — Backlog Nudges (if enabled)
+### Step 10 — Backlog Nudges (if enabled)
 
 If Backlog Nudges are enabled for Radarr or Sonarr, the same process repeats for missing items using the separate **Missing Max** cap and **Missing Added Days** age filter. Backlog and Cutoff searches are independent — they have separate counters and separate history entries. See [Radarr & Sonarr Backlog](Radarr-and-Sonarr-Backlog).
 

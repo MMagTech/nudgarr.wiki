@@ -69,6 +69,22 @@ Backlog settings control the optional missing-content search. Disabled by defaul
 
 ---
 
+## Filters tab
+
+The Filters tab lets you configure tag and quality profile exclusions per instance. See [Tag & Quality Profile Filters](Tag-and-Quality-Profile-Filters) for full details.
+
+Each instance has its own independent filter configuration. Filters are loaded live from the arr instance and saved to the config file on Apply.
+
+| Control | Description |
+|---------|-------------|
+| **Instance selector** | If you have multiple instances of the same app, select which one to configure. Each instance is saved independently. |
+| **Load Tags & Profiles** | Fetches the current tags and quality profiles from the selected instance. Required before any selection can be made. |
+| **Excluded Tags** | Tags whose items should be skipped during sweep. Click a tag in the list to add it; click × on a pill to remove it. |
+| **Excluded Quality Profiles** | Quality profiles whose items should be skipped during sweep. Same interaction as tags. |
+| **Apply** | Saves the current filter selection for this instance. Takes effect on the next sweep. |
+
+---
+
 ## Advanced tab
 
 | Setting | Default | Description |

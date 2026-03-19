@@ -25,6 +25,7 @@ Nudgarr respects your indexers. Searches are rate-limited by configurable cooldo
 | [Settings Reference](Settings-Reference) | Every setting explained |
 | [How Nudgarr Works](How-Nudgarr-Works) | Sweep lifecycle, cooldowns, scheduling |
 | [Per-Instance Overrides](Per-Instance-Overrides) | Independent settings per instance for multi-instance setups |
+| [Tag & Quality Profile Filters](Tag-and-Quality-Profile-Filters) | Excluding items from sweep by tag or quality profile |
 | [Radarr & Sonarr Backlog](Radarr-and-Sonarr-Backlog) | Backlog Nudge feature in depth |
 | [Exclusions](Exclusions) | Excluding titles from future searches |
 | [Notifications (Apprise)](Notifications) | Push notification setup and supported services |
