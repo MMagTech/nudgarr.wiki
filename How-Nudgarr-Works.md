@@ -49,7 +49,7 @@ If any tag or quality profile filters are configured for this instance (via the 
 
 ### Step 4 — Skip Queued
 
-Nudgarr fetches the current download queue from each instance and removes any items whose IDs appear in that queue. This happens silently — queued items are never counted against the run's maximum. If 3 of your 5 Cutoff Unmet items are already downloading, Nudgarr searches the remaining 2 eligible ones (up to your Max per Run cap), not 2 minus 3.
+Nudgarr fetches the current download queue from each instance and removes any items whose IDs appear in that queue. Queued items are never counted against the run's maximum. If 3 of your 5 Cutoff Unmet items are already downloading, Nudgarr searches the remaining 2 eligible ones (up to your Max per Run cap), not 2 minus 3. Each skipped item is logged at DEBUG level as `skipped_queued` and the aggregate count appears in the INFO summary line.
 
 ### Step 5 — Apply cooldown
 

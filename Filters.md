@@ -1,57 +1,65 @@
 # Filters
 
-The Filters tab lets you exclude items from sweeps by tag or quality profile, configured independently per instance. Items matching an excluded tag or profile are silently skipped — they never consume a search slot.
+The Filters feature lets you exclude items from sweeps by tag or quality profile, configured independently per instance. Items matching an excluded tag or profile are silently skipped — they never consume a search slot.
 
 ---
 
-## What it does
+## What this is for
 
-Tag and profile filters give you fine-grained control over what Nudgarr searches. Common uses:
+Tags and quality profiles in Radarr and Sonarr are a powerful way to segment your library. Filters lets Nudgarr respect that segmentation.
 
-- Exclude a `4K-Only` tag from your standard Radarr instance so Nudgarr doesn't search for 4K versions there
-- Exclude an `Ultra-HD` quality profile from a Sonarr instance that your indexer doesn't support well
-- Prevent specific library segments from being upgraded automatically while leaving the rest active
+Common use cases:
 
-Filters apply to both Cutoff Unmet and Backlog sweeps. A filtered item is removed from the pipeline after title exclusions and before cooldown — it is completely invisible to the search engine for that run.
-
----
-
-## Where filters sit in the sweep pipeline
-
-1. Fetch Cutoff Unmet list
-2. Apply title exclusions
-3. **Apply tag and profile filters** ← this step
-4. Skip Queued
-5. Apply cooldown
-6. Pick items
-7. Search
+- **Manual sourcing** — tag items you prefer to source yourself (e.g. `manual`, `hold`) so Nudgarr never touches them
+- **Profile exclusion** — exclude a high-end profile like `Remux-2160p` where you're happy to wait for RSS rather than nudging
+- **Anime separation** — if your anime Sonarr instance uses a tag to mark shows handled by a separate workflow, exclude that tag so Nudgarr doesn't interfere
+- **4K libraries** — on a dedicated 4K Radarr instance, exclude profiles you don't want Nudgarr to upgrade automatically
 
 ---
 
-## Setting up filters
+## How it works
+
+Filters are applied in the sweep pipeline after title exclusions and before cooldown. The order matters — filtered items are removed from the pool entirely before any slot counting happens.
+
+For each instance, Nudgarr reads the `excluded_tags` and `excluded_profiles` from the instance's saved config. During a sweep:
+
+1. For each item in the cutoff unmet or backlog list, Nudgarr checks whether any of the item's tag IDs appear in the excluded tags set
+2. If a tag matches, the item is skipped and a debug log line is written: `skipped_tag: The Dark Knight (tag=manual)`
+3. Nudgarr then checks whether the item's quality profile ID appears in the excluded profiles set
+4. If a profile matches, the item is skipped: `skipped_profile: The Dark Knight (profile=Remux-2160p)`
+5. Items can match both — each match produces its own log line and increments the respective counter independently
+6. After all filtering, the info log line for that instance includes the aggregate counts alongside other skip types
+
+Filtered items do not appear in History — they are removed before any record is written.
+
+> **Sonarr note:** Tags and quality profiles live at the series level in Sonarr, not the episode level. Nudgarr reads them from the series map fetched at the start of each sweep — no extra API calls are made per episode.
+
+---
+
+## Configuring filters
 
 ### Desktop
 
-1. Open the **Filters** tab (between Settings and Sweep)
-2. The tab shows a two-column grid — Radarr instances on the left (blue), Sonarr on the right (green)
-3. If you have multiple instances of the same app type, use the instance selector dropdown at the top of each card to switch between them
-4. Click **Load Tags & Profiles** to fetch the current tags and quality profiles live from that instance
-5. Select any tags or profiles you want to exclude — selected items appear as pills above the list
-6. Click **Apply** on the card to save
+1. Open the **Filters** tab (between Settings and Sweep in the main navigation)
+2. For the Radarr or Sonarr box, select the instance from the dropdown (if you have multiple)
+3. Click **Load Tags & Profiles** — Nudgarr fetches the current tags and profiles live from that instance
+4. Click any tag or profile in the list to mark it as excluded — it appears as a pill above the list
+5. Click the **×** on a pill to remove it from the excluded set
+6. Use the search box to filter long lists
+7. Click **Apply** to save — filters take effect on the next sweep
 
-Each card has an independent Apply — changes on the Radarr card do not affect the Sonarr card.
+Each box saves independently. Applying Radarr filters does not affect Sonarr and vice versa. Switching instances within a box clears the loaded state for that box — load and apply per instance.
 
 **Pending changes:** If you navigate away from the Filters tab with unsaved changes, a proceed/cancel dialog appears. Changes are not saved until you click Apply.
 
-### Landscape mobile
+### Mobile (landscape)
 
-The Filters tab appears as the fourth nav item (⊘) in the landscape bottom rail.
-
-1. Tap an instance in the left rail to select it — a filter count chip shows how many filters are active
-2. The right panel shows Filtered Tags and Filtered Quality Profiles in a two-column grid
-3. Tap **Load / Refresh** to fetch current tags and profiles from the instance
-4. Select items to exclude
-5. Tap **Apply** in the footer — an amber save dot confirms the save
+1. Rotate to landscape to open the landscape nav
+2. Tap **⊘ Filters** (fourth nav tab)
+3. The left rail lists all configured instances — tap one to open its panel
+4. Tap **Load** in the footer to fetch tags and profiles from that instance
+5. Tap any tag or profile to toggle it excluded — pills appear above the list
+6. Tap **Apply** in the footer to save — the amber save dot in the header confirms the write
 
 ---
 
@@ -69,29 +77,74 @@ If an instance has no tags configured in Radarr or Sonarr, the tags section show
 
 ## Disabled instances
 
-Disabled instances appear in the Filters tab in a read-only state showing their last saved filter configuration. Filters are preserved when an instance is disabled and reactivate automatically when the instance is re-enabled.
+If all instances of a kind are disabled, the Radarr or Sonarr box renders greyed out with an **All Instances Disabled** label. The last saved filters remain visible in read-only mode — no interaction is possible until an instance is re-enabled. Saved filters are preserved and reactivate automatically when the instance is re-enabled.
 
 ---
 
 ## Sweep logging
 
-When an item is skipped due to a tag or profile filter, Nudgarr logs it at DEBUG level:
+When an item is skipped due to a tag, profile, queue, or availability filter, Nudgarr logs it at DEBUG level. Per-item lines fire in pipeline order:
 
 ```
 skipped_tag: Dune: Part Two (tag=4K-Only)
 skipped_profile: The Bear S03E01 (profile=Ultra-HD)
+skipped_queued: The Brutalist (id=2103)
+skipped_not_available: Sinners (minimumAvailability=released, releaseDate=2026-04-18)
 ```
 
 Each sweep also logs aggregate counts at INFO level:
 
 ```
-skipped_tag=2 skipped_profile=1
+skipped_tag=0 skipped_profile=0 skipped_queued=2 skipped_not_available=1 skipped_cooldown=9
 ```
 
-Set Log Level to DEBUG in the Advanced tab to see per-item filter log lines.
+`skipped_not_available` only appears on Radarr instances — Sonarr has no minimumAvailability concept.
+
+Set Log Level to DEBUG in the Advanced tab to see per-item skip log lines.
 
 ---
 
-## Storage
+## How filters are stored
 
-Filter selections are saved as `sweep_filters` on the instance config object in `/config/nudgarr-config.json`. They persist across page refreshes and container restarts.
+Filters are stored in the config file (`/config/nudgarr-config.json`) on the instance object:
+
+```json
+{
+  "instances": {
+    "radarr": [
+      {
+        "name": "Radarr Main",
+        "sweep_filters": {
+          "excluded_tags": [1, 3],
+          "excluded_profiles": [6, 7]
+        }
+      }
+    ]
+  }
+}
+```
+
+Tag and profile IDs are stored, not names — so if you rename a tag in Radarr or Sonarr, the filter continues to work without any change in Nudgarr. The UI resolves IDs to labels at load time by fetching from the live instance.
+
+---
+
+## Filters vs Exclusions
+
+These two features are complementary but distinct.
+
+| | Filters | Exclusions |
+|---|---|---|
+| **Scope** | Per instance | Global — all instances, both apps |
+| **Match on** | Tag ID or quality profile ID | Title (case-insensitive string) |
+| **Configured in** | Filters tab | History tab (⊘ icon) or Advanced tab |
+| **Stored in** | Instance config object | SQLite database |
+| **Appears in History** | No — removed before any record | Yes — past searches remain visible |
+| **Use when** | You want to skip a category of content by how it's tagged or profiled | You want to permanently exclude a specific title |
+
+---
+
+## Relationship with Per-Instance Overrides
+
+Filters and Per-Instance Overrides are independent features. Overrides control how Nudgarr searches (cooldown, caps, sample mode, backlog). Filters control what Nudgarr searches. Both can be configured on the same instance simultaneously.
+
+Filters do not require Per-Instance Overrides to be enabled.
