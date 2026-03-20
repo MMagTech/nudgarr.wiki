@@ -109,6 +109,8 @@ Nudgarr drops privileges and runs as the user you specify so that files written 
 |------|---------|
 | `/config/nudgarr-config.json` | All application settings |
 | `/config/nudgarr.db` | SQLite database — history, stats, exclusions, and app state |
+| `/config/logs/nudgarr.log` | Rotating log file — 5 MB per file, 3 backups, 20 MB total cap |
+| `/config/nudgarr-secret.key` | Persisted session secret — auto-created on first start so sessions survive container restarts |
 
 Both files are created automatically on first start if they do not exist.
 

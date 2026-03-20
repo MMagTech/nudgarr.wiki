@@ -69,32 +69,16 @@ Backlog settings control the optional missing-content search. Disabled by defaul
 
 ---
 
-## Filters tab
-
-The Filters tab lets you configure tag and quality profile exclusions per instance. See [Tag & Quality Profile Filters](Tag-and-Quality-Profile-Filters) for full details.
-
-Each instance has its own independent filter configuration. Filters are loaded live from the arr instance and saved to the config file on Apply.
-
-| Control | Description |
-|---------|-------------|
-| **Instance selector** | If you have multiple instances of the same app, select which one to configure. Each instance is saved independently. |
-| **Load Tags & Profiles** | Fetches the current tags and quality profiles from the selected instance. Required before any selection can be made. |
-| **Excluded Tags** | Tags whose items should be skipped during sweep. Click a tag in the list to add it; click × on a pill to remove it. |
-| **Excluded Quality Profiles** | Quality profiles whose items should be skipped during sweep. Same interaction as tags. |
-| **Apply** | Saves the current filter selection for this instance. Takes effect on the next sweep. |
-
----
-
 ## Advanced tab
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| **Per-Instance Overrides** | Off | Enables independent search settings per instance. When on, an Overrides tab appears in the main navigation. See [Per-Instance Overrides](Per-Instance-Overrides) for full details. |
 | **Batch Size** | `1` | Number of items sent in a single search API call. Increasing this reduces the number of API calls but may exceed indexer limits. |
 | **Sleep (seconds)** | `5` | Fixed wait between batches during a sweep. |
 | **Jitter (seconds)** | `2` | Random additional wait added on top of sleep, up to this value. Helps avoid predictable API timing patterns. |
 | **State Retention (days)** | `180` | History and cooldown entries older than this are pruned. `0` disables pruning. |
 | **Import Check Interval (minutes)** | `120` | How often Nudgarr polls Radarr/Sonarr to confirm whether searched items were imported. Runs on its own independent timer, not tied to the sweep schedule. |
+| **Log Level** | `INFO` | Nudgarr's logging verbosity — DEBUG, INFO, WARNING, or ERROR. Takes effect immediately without a container restart. Log output goes to stdout and `/config/logs/nudgarr.log`. |
 
 ---
 

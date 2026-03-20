@@ -9,9 +9,9 @@ This page explains the sweep lifecycle in detail — how Nudgarr decides what to
 A **sweep** is one full pass across all enabled instances. Nudgarr runs sweeps on a cron schedule (or on demand via Run Now) and during each sweep it:
 
 1. Fetches the Cutoff Unmet list from each instance
-2. Filters out excluded titles and items already in the download queue
-3. Checks Radarr availability thresholds — movies that haven't reached their minimum availability are skipped
-4. Applies tag and quality profile filters — items matching an excluded tag or profile are skipped
+2. Filters out excluded titles
+3. Applies tag and profile filters (if configured)
+4. Skips items already in the download queue
 5. Applies cooldown — skips anything searched too recently
 6. Picks up to the configured maximum from the eligible items
 7. Sends search requests to the arr app in batches
@@ -43,37 +43,31 @@ Nudgarr calls `GET /api/v3/wanted/cutoff` on each enabled Radarr instance and th
 
 Any title that appears on the Exclusions list is removed before further processing. Exclusions are matched by title (case-insensitive).
 
-### Step 3 — Skip Queued
+### Step 3 — Apply tag and profile filters
+
+If any tag or quality profile filters are configured for this instance (via the Filters tab), items matching an excluded tag or profile are removed. Filtered items never consume a search slot. See [Filters](Filters) for setup.
+
+### Step 4 — Skip Queued
 
 Nudgarr fetches the current download queue from each instance and removes any items whose IDs appear in that queue. This happens silently — queued items are never counted against the run's maximum. If 3 of your 5 Cutoff Unmet items are already downloading, Nudgarr searches the remaining 2 eligible ones (up to your Max per Run cap), not 2 minus 3.
 
-### Step 4 — Radarr availability filter
+### Step 5 — Apply cooldown
 
-For Radarr instances, Nudgarr checks each movie's `isAvailable` flag before including it in the sweep. Movies that haven't reached their minimum availability threshold — as configured in Radarr — are silently skipped. Nudgarr resolves availability from `physicalRelease → digitalRelease → inCinemas` in that order. This applies to both Cutoff Unmet and Backlog sweeps. Sonarr has no equivalent concept.
+Each item that has been searched before has a timestamp in the database. If that timestamp is within the configured **Cooldown** window, the item is skipped. The Sweep tab shows the count of items skipped for this reason in the **Cooldown** stat.
 
-### Step 5 — Tag and quality profile filters
+### Step 6 — Pick items
 
-If the instance has any excluded tags or excluded quality profiles configured in the Filters tab, Nudgarr removes items that match before cooldown runs. Items are checked against the excluded tag set first, then the excluded profile set — each match is logged independently at debug level. Filtered items are never counted against the run's maximum and do not appear in History.
+From the eligible items (not excluded, not filtered, not queued, not on cooldown), Nudgarr picks up to **Max per Run** according to the configured **Sample Mode** — random, alphabetical, oldest added, or newest added.
 
-See [Tag & Quality Profile Filters](Tag-and-Quality-Profile-Filters) for full details.
-
-### Step 6 — Apply cooldown
-
-Each item that has been searched before has a timestamp in the database. If that timestamp is within the configured **Cooldown** window, the item is skipped. The Sweep tab shows the count of items skipped for this reason in the **On Cooldown** stat.
-
-### Step 7 — Pick items
-
-From the eligible items (not excluded, not queued, not on cooldown), Nudgarr picks up to **Max per Run** according to the configured **Sample Mode** — random, alphabetical, oldest added, or newest added.
-
-### Step 8 — Search
+### Step 7 — Search
 
 Nudgarr sends the selected items to the arr app's search endpoint in batches of **Batch Size**. Between batches it waits `sleep_seconds` plus a random amount up to `jitter_seconds`. This pacing prevents hammering indexers.
 
-### Step 9 — Record history
+### Step 8 — Record history
 
 Every searched item is recorded in the SQLite database with the sweep type (Cutoff or Backlog), instance name, title, and timestamp. This record is what drives the cooldown check on future sweeps.
 
-### Step 10 — Backlog Nudges (if enabled)
+### Step 9 — Backlog Nudges (if enabled)
 
 If Backlog Nudges are enabled for Radarr or Sonarr, the same process repeats for missing items using the separate **Missing Max** cap and **Missing Added Days** age filter. Backlog and Cutoff searches are independent — they have separate counters and separate history entries. See [Radarr & Sonarr Backlog](Radarr-and-Sonarr-Backlog).
 
@@ -110,23 +104,23 @@ You can sort by any column and filter by title. The ⊘ icon on any row adds the
 
 ## The Sweep tab
 
-The Sweep tab shows a live view of the current or most recent sweep. For each enabled instance it displays two sections:
+The Sweep tab shows a live view of the current or most recent sweep. Each instance card is divided into two bands.
 
-**Library State** — reflects the current state of your library as reported by Radarr and Sonarr:
+**Library State**
 
 | Stat | Meaning |
 |------|---------|
 | **Cutoff Unmet** | Total items in the Wanted → Cutoff Unmet list |
-| **Backfill** | Total missing items eligible for Backlog Nudge searches |
+| **Backfill** | Total monitored missing items eligible for backlog search |
 
-**This Run** — what happened during the most recent sweep:
+**This Run**
 
 | Stat | Meaning |
 |------|---------|
-| **Eligible** | Items that passed all filters and were available to search |
-| **Searched** | Items Nudgarr sent a search request for |
-| **Cooldown** | Items skipped because they were searched too recently |
-| **Capped** | Eligible items not searched because the per-run cap was reached |
+| **Eligible** | Items that passed all filters and were available to pick |
+| **Searched** | Items Nudgarr sent a search request for this run |
+| **Cooldown** | Items skipped — searched too recently |
+| **Capped** | Eligible items not selected because the per-run limit was reached |
 
 The run indicator light blinks while a sweep is in progress and turns solid green when it completes (including all history writes).
 

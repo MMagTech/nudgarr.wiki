@@ -43,17 +43,11 @@ A random additional delay added on top of the sleep between batches. Prevents Nu
 **Max per Run**
 The maximum number of items Nudgarr will search in a single sweep for a given type. **Max Movies per Run** applies to Cutoff Unmet movies; **Max Episodes per Run** applies to Cutoff Unmet episodes. **Missing Max** applies separately to Backlog searches.
 
-**Minimum Availability**
-A Radarr concept — each movie has a configured availability threshold (Announced, In Cinemas, Released, or Pre-DB). Nudgarr checks Radarr's `isAvailable` flag before sweeping a movie and silently skips it if the threshold has not been reached. This prevents searching for content that isn't yet obtainable. Applies to both Cutoff Unmet and Backlog sweeps. Sonarr has no equivalent concept.
-
 **Missing Added Days**
 A Backlog Nudge filter. Only items added to the library at least this many days ago are eligible for backlog searches. Gives your RSS feed a window to grab new releases naturally before Nudgarr steps in. `0` disables the filter.
 
 **On Cooldown**
 Items skipped during a sweep because they were searched too recently (within the cooldown window). Displayed as a stat on the Sweep tab.
-
-**Quality Profile Filter**
-A per-instance sweep filter that skips items assigned to a specified quality profile in Radarr or Sonarr. Configured in the Filters tab. Items matching an excluded profile are removed from the sweep pipeline before cooldown runs and never consume a search slot. See [Tag & Quality Profile Filters](Tag-and-Quality-Profile-Filters).
 
 **Queued**
 Items already present in the Radarr or Sonarr download queue at the time of a sweep. Queued items are silently skipped and do not consume a search slot — the maximum per run is always filled from actionable items only.
@@ -75,9 +69,6 @@ The number of days Nudgarr keeps history and cooldown records. Entries older tha
 
 **Sweep**
 One full pass of Nudgarr across all enabled instances — fetching Cutoff Unmet lists, applying filters, and triggering searches. Sweeps run on the cron schedule or on demand.
-
-**Tag Filter**
-A per-instance sweep filter that skips items carrying a specified tag in Radarr or Sonarr. Configured in the Filters tab. If an item has any tag that appears on the excluded list, it is removed from the sweep pipeline before cooldown runs and never consumes a search slot. In Sonarr, tags are read at the series level. See [Tag & Quality Profile Filters](Tag-and-Quality-Profile-Filters).
 
 **Turnaround**
 The time between the first search Nudgarr triggered for an item (`first_searched_ts`) and the confirmed import of that item. Displayed in the Imports tab.

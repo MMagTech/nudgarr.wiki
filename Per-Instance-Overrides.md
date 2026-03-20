@@ -86,7 +86,7 @@ Rotate your device to landscape to access the Overrides UI on mobile. A third na
 
 ## Mobile portrait usage
 
-In portrait mode, Per-Instance Overrides can be toggled on or off from the **Settings** tab (fourth item in the bottom nav). Full per-instance configuration requires landscape orientation.
+In portrait mode, Per-Instance Overrides can be toggled on or off from the **Settings** tab. Full per-instance configuration requires landscape orientation.
 
 ---
 
