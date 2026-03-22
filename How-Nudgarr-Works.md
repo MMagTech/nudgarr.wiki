@@ -73,9 +73,13 @@ If Backlog Nudges are enabled for Radarr or Sonarr, the same process repeats for
 
 ---
 
-## Import tracking
+## Import tracking and auto-exclusion
 
 Nudgarr runs an **import check loop** on its own independent timer (default: every 120 minutes). This loop polls each instance for recently imported files and matches them against previously searched items in the database. When a match is found, the item is recorded in the **Imports** tab.
+
+After each import check cycle completes, Nudgarr also runs the **auto-exclusion evaluation**. This checks all titles whose search count has reached the configured threshold, have no confirmed import, are not currently in the download queue, and are not already excluded. Any title meeting all four conditions is written to the exclusions table with `source=auto`.
+
+Because auto-exclusion runs inside the import check loop rather than during the sweep itself, there is a timing relationship between your import check interval and your cron schedule. See [FAQ & Troubleshooting](FAQ-and-Troubleshooting) for details on keeping auto-exclusion responsive.
 
 The import loop runs regardless of whether a sweep has recently completed.
 

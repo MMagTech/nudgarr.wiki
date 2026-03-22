@@ -109,7 +109,27 @@ Deleting an instance removes it from sweeps and health checks but does not remov
 
 ---
 
-## Upgrades
+## Auto-Exclusion
+
+### Auto-exclusion isn't triggering when I expect it to
+
+Auto-exclusion runs inside the import check loop, not during the sweep itself. This means a title will not be evaluated for auto-exclusion until the import check interval elapses after the sweep that pushed it over the threshold.
+
+If your import check interval is longer than your cron schedule, a title could be searched multiple times across several sweeps before the import check fires and evaluates it. For example, with a cron every 60 minutes and an import check interval of 120 minutes, a title could accumulate two or more searches before auto-exclusion has a chance to run.
+
+To keep auto-exclusion responsive, set your import check interval equal to or shorter than your cron schedule. With matching intervals, auto-exclusion will evaluate titles within one cron cycle of the threshold being reached. The import check interval is in **Advanced → Import Check Interval (minutes)**.
+
+### A title was auto-excluded but it did download successfully
+
+This is a timing edge case. The auto-exclusion check runs at the end of the import check cycle and evaluates titles that have no confirmed import at that moment. If a title was grabbed and imported within the current import check window — i.e. it downloaded after the last import check but before the current one ran — the import will not yet be confirmed in the database when the auto-exclusion check fires. The title passes the "no confirmed import" condition and gets excluded.
+
+This is not a bug. To recover: open the **Exclusions** tab (History → Excluded on mobile, or History tab with exclusions filter active on desktop), find the title, and click **Remove**. The search count resets to `0` automatically when removing an auto-excluded entry, so the title gets a clean slate and will not be immediately re-excluded.
+
+Reducing the import check interval makes this window smaller and reduces the chance of it happening.
+
+### How do I clear all auto-exclusions at once?
+
+Open **Advanced** → Danger Zone and click **Reset Auto-Exclusions**. This removes all entries with `source=auto`. Manual exclusions are not affected. A confirmation dialog appears before the action runs.
 
 ### I upgraded and now Nudgarr shows the What's New modal
 

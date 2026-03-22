@@ -7,6 +7,12 @@ Key terms used in the Nudgarr UI and documentation.
 **Apprise**
 A Python library that provides a unified interface to over 80 push notification services. Nudgarr uses Apprise to deliver notifications via a single URL configuration. See [Notifications](Notifications).
 
+**Auto-Exclusion**
+A title that Nudgarr has automatically added to the exclusions list after its search count reached the configured threshold with no confirmed import. Auto-excluded entries are stored with `source=auto` and display an amber badge in the desktop Exclusions tab and amber title text on mobile. They can be removed individually from the Exclusions tab or cleared in bulk from the Danger Zone. Distinct from a manual exclusion, which is added explicitly by the user. Configure thresholds per app in Advanced → page 2 (desktop) or the Settings tab (mobile).
+
+**Auto-Unexclude**
+The automatic removal of auto-excluded titles after a configured number of days. Runs at the start of each sweep. When a title is auto-unexcluded its search count resets to `0`, giving it a genuine fresh start. Only affects entries with `source=auto` — manual exclusions are never touched. Configured via the Unexclude Days fields in Advanced (desktop) or Settings (mobile). `0` disables auto-unexclude for that app.
+
 **Backlog Nudge**
 A search triggered for a monitored item that has never been successfully grabbed (i.e. it is missing entirely, not just below quality cutoff). Controlled by the Radarr Backlog and Sonarr Backlog toggles. Appears as **Backlog** in the History tab.
 

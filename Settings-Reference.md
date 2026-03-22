@@ -77,8 +77,14 @@ Backlog settings control the optional missing-content search. Disabled by defaul
 | **Sleep (seconds)** | `5` | Fixed wait between batches during a sweep. |
 | **Jitter (seconds)** | `2` | Random additional wait added on top of sleep, up to this value. Helps avoid predictable API timing patterns. |
 | **State Retention (days)** | `180` | History and cooldown entries older than this are pruned. `0` disables pruning. |
-| **Import Check Interval (minutes)** | `120` | How often Nudgarr polls Radarr/Sonarr to confirm whether searched items were imported. Runs on its own independent timer, not tied to the sweep schedule. |
+| **Import Check Interval (minutes)** | `120` | How often Nudgarr polls Radarr/Sonarr to confirm whether searched items were imported. Runs on its own independent timer, not tied to the sweep schedule. Also triggers the auto-exclusion evaluation after each cycle — see note below. |
 | **Log Level** | `INFO` | Nudgarr's logging verbosity — DEBUG, INFO, WARNING, or ERROR. Takes effect immediately without a container restart. Log output goes to stdout and `/config/logs/nudgarr.log`. |
+| **Auto-Exclude Movies After** | `0` | Auto-exclude a movie after this many searches with no confirmed import. `0` disables auto-exclusion for Radarr entirely and greys out the Unexclude Days field. |
+| **Auto-Unexclude Movies After (days)** | `0` | Automatically remove a movie from auto-exclusions after this many days, making it eligible for searching again. `0` means auto-excluded movies stay excluded until manually removed. Only active when Auto-Exclude Movies is above `0`. |
+| **Auto-Exclude Shows After** | `0` | Auto-exclude a show after this many searches with no confirmed import. `0` disables auto-exclusion for Sonarr entirely. |
+| **Auto-Unexclude Shows After (days)** | `0` | Automatically remove a show from auto-exclusions after this many days. `0` means auto-excluded shows stay excluded until manually removed. Only active when Auto-Exclude Shows is above `0`. |
+
+> **Import check interval and auto-exclusion:** Auto-exclusion evaluates titles at the end of each import check cycle, not during the sweep. If your import check interval is longer than your cron schedule, a title may accumulate extra searches before it is evaluated. To keep auto-exclusion responsive, set the import check interval equal to or shorter than your cron schedule.
 
 ---
 
@@ -105,4 +111,5 @@ See [Notifications (Apprise)](Notifications) for full setup instructions.
 | **Apprise URL** | *(empty)* | One or more Apprise-format notification URLs |
 | **Notify on Sweep Complete** | On | Send a notification after each sweep with a summary of searches and skips |
 | **Notify on Import** | On | Send a notification when a confirmed import is detected |
+| **Notify on Auto-Exclusion** | On | Send a notification when a title is auto-excluded, including the title, search count, and instance name |
 | **Notify on Error** | On | Send a notification when a sweep or instance error occurs |
