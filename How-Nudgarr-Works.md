@@ -115,14 +115,23 @@ You can sort by any column and filter by title. The ⊘ icon on any row adds the
 
 ## The Sweep tab
 
-The Sweep tab shows a live view of the current or most recent sweep. Each instance card is divided into two bands.
+The Sweep tab shows a live view of the current or most recent sweep. Each instance card shows:
+
+- **Instance name** and the current sample mode in use
+- **Health dot** — green (ok), red (bad), amber (checking), grey (disabled)
+- **Last Run** timestamp — for disabled instances this shows the last time the instance was actually swept
+- **Disabled badge** — shown on instances that are currently turned off; the card retains the last known stats so the library state is still visible
+
+Each card is divided into two bands.
 
 **Library State**
 
 | Stat | Meaning |
 |------|---------|
-| **Cutoff Unmet** | Total items in the Wanted → Cutoff Unmet list |
+| **Cutoff Unmet** | Total items in the Wanted → Cutoff Unmet list across all pages |
 | **Backfill** | Total monitored missing items eligible for backlog search |
+
+Both values reflect the full library regardless of caps. They show what exists, not what was searched.
 
 **This Run**
 
@@ -133,7 +142,18 @@ The Sweep tab shows a live view of the current or most recent sweep. Each instan
 | **Cooldown** | Items skipped — searched too recently |
 | **Capped** | Eligible items not selected because the per-run limit was reached |
 
-The run indicator light blinks while a sweep is in progress and turns solid green when it completes (including all history writes).
+For disabled instances the This Run band shows dashes — no sweep ran, so there are no run stats to display.
+
+**Lifetime**
+
+Below the two bands, once at least one sweep has run, a Lifetime row shows:
+
+| Stat | Meaning |
+|------|---------|
+| **Lifetime Searched** | Total items Nudgarr has ever searched for this instance |
+| **Sweep Runs** | Total number of sweeps that have included this instance |
+
+The run indicator light in the header blinks while a sweep is in progress and turns solid green when it completes (including all history writes).
 
 ---
 

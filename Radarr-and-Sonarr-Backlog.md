@@ -18,10 +18,11 @@ Backlog and Cutoff Unmet are separate. They run within the same sweep but use di
 
 Backlog is off by default. To enable it:
 
-1. Open **Settings**
-2. Toggle **Radarr Backlog** and/or **Sonarr Backlog** to on
-3. Adjust **Missing Max** and **Missing Added Days** as needed
-4. Save
+1. Open **Advanced**
+2. Navigate to **page 2** using the **›** arrow
+3. Toggle **Radarr Backlog** and/or **Sonarr Backlog** to on
+4. Adjust **Missing Max** and **Missing Added Days** as needed
+5. Save
 
 ---
 

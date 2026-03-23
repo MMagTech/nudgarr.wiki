@@ -41,6 +41,16 @@ Use the `TZ` environment variable to make the schedule fire in your local timezo
 
 ---
 
+### Throttling
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| **Batch Size** | `1` | Number of items sent in a single search API call. Increasing this reduces the number of API calls but may exceed indexer limits. |
+| **Sleep (seconds)** | `5` | Fixed wait between batches during a sweep. |
+| **Jitter (seconds)** | `2` | Random additional wait added on top of Sleep, up to this value. Helps avoid predictable API timing patterns. |
+
+---
+
 ### Sample Mode
 
 Controls the order in which eligible items are picked for searching. Set independently for Radarr and Sonarr.
@@ -54,7 +64,26 @@ Controls the order in which eligible items are picked for searching. Set indepen
 
 ---
 
-### Backlog Nudges
+## Advanced tab
+
+> The Advanced tab is split into two pages. Use the **‹** and **›** arrows at the top of the tab to switch between them.
+
+**Page 1** — retention, import check, log level, authentication
+
+**Page 2** — backlog nudges, auto-exclusion
+
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+### Page 1 — Retention and diagnostics
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| **State Retention (days)** | `180` | History and cooldown entries older than this are pruned. `0` disables pruning. |
+| **Import Check Interval (minutes)** | `120` | How often Nudgarr polls Radarr/Sonarr to confirm whether searched items were imported. Runs on its own independent timer, not tied to the sweep schedule. Also triggers the auto-exclusion evaluation after each cycle — see note below. |
+| **Log Level** | `INFO` | Nudgarr's logging verbosity — DEBUG, INFO, WARNING, or ERROR. Takes effect immediately without a container restart. Log output goes to stdout and `/config/logs/nudgarr.log`. |
+
+### Page 2 — Backlog Nudges
 
 Backlog settings control the optional missing-content search. Disabled by default. See [Radarr & Sonarr Backlog](Radarr-and-Sonarr-Backlog) for full details.
 
@@ -67,18 +96,10 @@ Backlog settings control the optional missing-content search. Disabled by defaul
 | **Sonarr Missing Max** | `1` | Max missing episodes to search per sweep |
 | **Sonarr Missing Added Days** | `14` | Only search episodes added at least this many days ago. `0` disables the filter. |
 
----
-
-## Advanced tab
+### Page 2 — Auto-Exclusion
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| **Batch Size** | `1` | Number of items sent in a single search API call. Increasing this reduces the number of API calls but may exceed indexer limits. |
-| **Sleep (seconds)** | `5` | Fixed wait between batches during a sweep. |
-| **Jitter (seconds)** | `2` | Random additional wait added on top of sleep, up to this value. Helps avoid predictable API timing patterns. |
-| **State Retention (days)** | `180` | History and cooldown entries older than this are pruned. `0` disables pruning. |
-| **Import Check Interval (minutes)** | `120` | How often Nudgarr polls Radarr/Sonarr to confirm whether searched items were imported. Runs on its own independent timer, not tied to the sweep schedule. Also triggers the auto-exclusion evaluation after each cycle — see note below. |
-| **Log Level** | `INFO` | Nudgarr's logging verbosity — DEBUG, INFO, WARNING, or ERROR. Takes effect immediately without a container restart. Log output goes to stdout and `/config/logs/nudgarr.log`. |
 | **Auto-Exclude Movies After** | `0` | Auto-exclude a movie after this many searches with no confirmed import. `0` disables auto-exclusion for Radarr entirely and greys out the Unexclude Days field. |
 | **Auto-Unexclude Movies After (days)** | `0` | Automatically remove a movie from auto-exclusions after this many days, making it eligible for searching again. `0` means auto-excluded movies stay excluded until manually removed. Only active when Auto-Exclude Movies is above `0`. |
 | **Auto-Exclude Shows After** | `0` | Auto-exclude a show after this many searches with no confirmed import. `0` disables auto-exclusion for Sonarr entirely. |
