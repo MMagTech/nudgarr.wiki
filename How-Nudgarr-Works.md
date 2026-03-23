@@ -8,16 +8,17 @@ This page explains the sweep lifecycle in detail — how Nudgarr decides what to
 
 A **sweep** is one full pass across all enabled instances. Nudgarr runs sweeps on a cron schedule (or on demand via Run Now) and during each sweep it:
 
-1. Fetches the Cutoff Unmet list from each instance
-2. Filters out excluded titles
-3. Applies tag and profile filters (if configured)
-4. Skips items already in the download queue
-5. Applies cooldown — skips anything searched too recently
-6. Picks up to the configured maximum from the eligible items
-7. Sends search requests to the arr app in batches
-8. Records each search in History with a timestamp
-9. Repeats for Backlog Nudges (if enabled)
-10. After the sweep completes, the import check loop polls independently to confirm successful downloads
+1. Runs the auto-unexclude pass — any auto-excluded titles older than the configured Unexclude Days threshold are removed from the exclusions list and made eligible again before the search pipeline runs
+2. Fetches the Cutoff Unmet list from each instance
+3. Filters out excluded titles
+4. Applies tag and profile filters (if configured)
+5. Skips items already in the download queue
+6. Applies cooldown — skips anything searched too recently
+7. Picks up to the configured maximum from the eligible items
+8. Sends search requests to the arr app in batches
+9. Records each search in History with a timestamp
+10. Repeats for Backlog Nudges (if enabled)
+11. After the sweep completes, the import check loop polls independently to confirm successful downloads — and at the end of each import check cycle, evaluates whether any titles have hit the auto-exclusion threshold
 
 ---
 
@@ -35,39 +36,45 @@ Key behaviours:
 
 ## The sweep lifecycle in detail
 
-### Step 1 — Fetch Cutoff Unmet
+### Step 1 — Auto-unexclude pass
 
-Nudgarr calls `GET /api/v3/wanted/cutoff` on each enabled Radarr instance and the equivalent on Sonarr. This returns the full list of items that have a file but have not reached the quality cutoff you configured in that app.
+Before any fetching begins, Nudgarr checks whether any auto-excluded titles have aged past the configured **Unexclude Days** threshold. Titles that qualify are removed from the exclusions list and their search count reset to zero, making them eligible for searching again in this sweep. Manual exclusions are never touched by this pass.
 
-### Step 2 — Apply exclusions
+If auto-exclusion is disabled (Unexclude Days = 0), this step completes instantly with nothing to do.
 
-Any title that appears on the Exclusions list is removed before further processing. Exclusions are matched by title (case-insensitive).
+### Step 2 — Fetch Cutoff Unmet
 
-### Step 3 — Apply tag and profile filters
+Nudgarr calls `GET /api/v3/wanted/cutoff` on each enabled Radarr instance and the equivalent on Sonarr. This returns the full list of items that have a file but have not reached the quality cutoff you configured in that app. All pages are fetched with no item cap — libraries of any size are fully covered. The complete list is what all sample modes (Random, Alphabetical, Oldest Added, Newest Added) operate on.
+
+### Step 3 — Apply exclusions
+
+Any title that appears on the Exclusions list is removed before further processing. Exclusions are matched by title (case-insensitive). This includes both manual exclusions and active auto-exclusions.
+
+### Step 4 — Apply tag and profile filters
 
 If any tag or quality profile filters are configured for this instance (via the Filters tab), items matching an excluded tag or profile are removed. Filtered items never consume a search slot. See [Filters](Filters) for setup.
 
-### Step 4 — Skip Queued
+### Step 5 — Skip Queued
 
 Nudgarr fetches the current download queue from each instance and removes any items whose IDs appear in that queue. Queued items are never counted against the run's maximum. If 3 of your 5 Cutoff Unmet items are already downloading, Nudgarr searches the remaining 2 eligible ones (up to your Max per Run cap), not 2 minus 3. Each skipped item is logged at DEBUG level as `skipped_queued` and the aggregate count appears in the INFO summary line.
 
-### Step 5 — Apply cooldown
+### Step 6 — Apply cooldown
 
 Each item that has been searched before has a timestamp in the database. If that timestamp is within the configured **Cooldown** window, the item is skipped. The Sweep tab shows the count of items skipped for this reason in the **Cooldown** stat.
 
-### Step 6 — Pick items
+### Step 7 — Pick items
 
 From the eligible items (not excluded, not filtered, not queued, not on cooldown), Nudgarr picks up to **Max per Run** according to the configured **Sample Mode** — random, alphabetical, oldest added, or newest added.
 
-### Step 7 — Search
+### Step 8 — Search
 
 Nudgarr sends the selected items to the arr app's search endpoint in batches of **Batch Size**. Between batches it waits `sleep_seconds` plus a random amount up to `jitter_seconds`. This pacing prevents hammering indexers.
 
-### Step 8 — Record history
+### Step 9 — Record history
 
 Every searched item is recorded in the SQLite database with the sweep type (Cutoff or Backlog), instance name, title, and timestamp. This record is what drives the cooldown check on future sweeps.
 
-### Step 9 — Backlog Nudges (if enabled)
+### Step 10 — Backlog Nudges (if enabled)
 
 If Backlog Nudges are enabled for Radarr or Sonarr, the same process repeats for missing items using the separate **Missing Max** cap and **Missing Added Days** age filter. Backlog and Cutoff searches are independent — they have separate counters and separate history entries. See [Radarr & Sonarr Backlog](Radarr-and-Sonarr-Backlog).
 

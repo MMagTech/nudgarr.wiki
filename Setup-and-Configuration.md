@@ -23,6 +23,7 @@ PUID=1000
 PGID=1000
 PORT=8085
 CONFIG_PATH=/your/path/to/appdata/nudgarr
+# TZ=Europe/London          # optional — set to make cron schedule fire in local time
 # SECRET_KEY=your-secret-key  # optional — auto-generated if not set
 ```
 
@@ -45,6 +46,7 @@ services:
       - PORT=${PORT:-8085}
       - CONFIG_FILE=/config/nudgarr-config.json
       - DB_FILE=/config/nudgarr.db
+      # - TZ=${TZ:-UTC}           # optional — set in .env to make cron fire in local time
       # - SECRET_KEY=${SECRET_KEY}
     read_only: true
     tmpfs:
@@ -125,9 +127,13 @@ docker compose pull
 docker compose up -d
 ```
 
+### Upgrading to v4.1.0
+
+No config changes required. No data migration needed. Pull the new image and restart. Static assets now include version query strings — browsers will automatically receive fresh JS and CSS without a hard refresh.
+
 ### Upgrading to v4.0.0
 
-No config changes required. No data migration needed. Pull the new image and restart.
+No config changes required. No data migration needed. Pull the new image and restart. A one-time hard refresh (Ctrl+Shift+R) may be needed after the upgrade to clear cached static files.
 
 ### Upgrading from v3.1.x or earlier
 

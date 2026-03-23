@@ -135,9 +135,11 @@ Open **Advanced** → Danger Zone and click **Reset Auto-Exclusions**. This remo
 
 This is expected behaviour. The What's New modal appears once after an upgrade when the version has changed. It can be dismissed and will not appear again until the next version.
 
-### Why did the UI stop working after upgrading to v4.0.0?
+### Why did the UI stop working after upgrading?
 
-Hard refresh your browser (Ctrl+Shift+R / Cmd+Shift+R). v4.0.0 moved JS and CSS from inline in `ui.html` to separate static files. Browsers with a cached copy of the old `ui.html` may load stale JavaScript against the new HTML shell until the cache is cleared.
+Try a hard refresh (Ctrl+Shift+R / Cmd+Shift+R). From v4.1.0 onwards, all static file URLs include a version query string (e.g. `ui-core.js?v=4.1.0`) so browsers automatically fetch fresh JS and CSS on upgrade without needing a manual cache clear. If you are upgrading from a version before v4.1.0, a one-time hard refresh may be needed.
+
+If the UI is still broken after a hard refresh, check the container logs (`docker logs nudgarr`) for startup errors.
 
 ### I upgraded from v3.0.0 and my history is missing
 
