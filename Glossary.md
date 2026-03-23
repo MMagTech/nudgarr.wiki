@@ -50,7 +50,7 @@ A random additional delay added on top of the sleep between batches. Prevents Nu
 The maximum number of items Nudgarr will search in a single sweep for a given type. **Max Movies per Run** applies to Cutoff Unmet movies; **Max Episodes per Run** applies to Cutoff Unmet episodes. **Missing Max** applies separately to Backlog searches.
 
 **Missing Added Days**
-A Backlog Nudge filter. Only items added to the library at least this many days ago are eligible for backlog searches. Gives your RSS feed a window to grab new releases naturally before Nudgarr steps in. `0` disables the filter.
+A Backlog Nudge filter for Radarr only. Only movies added to the library at least this many days ago are eligible for backlog searches. Gives your RSS feed a window to grab new releases naturally before Nudgarr steps in. `0` disables the filter. This setting does not apply to Sonarr — all missing episodes are eligible regardless of age.
 
 **On Cooldown**
 Items skipped during a sweep because they were searched too recently (within the cooldown window). Displayed as a stat on the Sweep tab.

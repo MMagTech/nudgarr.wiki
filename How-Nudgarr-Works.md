@@ -76,7 +76,7 @@ Every searched item is recorded in the SQLite database with the sweep type (Cuto
 
 ### Step 10 — Backlog Nudges (if enabled)
 
-If Backlog Nudges are enabled for Radarr or Sonarr, the same process repeats for missing items using the separate **Missing Max** cap and **Missing Added Days** age filter. Backlog and Cutoff searches are independent — they have separate counters and separate history entries. See [Radarr & Sonarr Backlog](Radarr-and-Sonarr-Backlog).
+If Backlog Nudges are enabled for Radarr or Sonarr, the same process repeats for missing items using the separate **Missing Max** cap. For Radarr, the **Missing Added Days** age filter also applies — Sonarr has no equivalent age filter. Backlog and Cutoff searches are independent — they have separate counters and separate history entries. See [Radarr & Sonarr Backlog](Radarr-and-Sonarr-Backlog).
 
 ---
 

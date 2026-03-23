@@ -66,59 +66,64 @@ Controls the order in which eligible items are picked for searching. Set indepen
 
 ## Advanced tab
 
-> The Advanced tab is split into two pages. Use the **‹** and **›** arrows at the top of the tab to switch between them.
+The Advanced tab has two areas:
 
-**Page 1** — retention, import check, log level, authentication
+- **Left card** — split into two pages using the **‹** and **›** arrows at the top
+- **Right card** — always visible, contains Data Retention, Import Check, Security, and UI Preferences
 
-**Page 2** — backlog nudges, auto-exclusion
-
-
-| Setting | Default | Description |
-|---------|---------|-------------|
-### Page 1 — Retention and diagnostics
-
-| Setting | Default | Description |
-|---------|---------|-------------|
-| **State Retention (days)** | `180` | History and cooldown entries older than this are pruned. `0` disables pruning. |
-| **Import Check Interval (minutes)** | `120` | How often Nudgarr polls Radarr/Sonarr to confirm whether searched items were imported. Runs on its own independent timer, not tied to the sweep schedule. Also triggers the auto-exclusion evaluation after each cycle — see note below. |
-| **Log Level** | `INFO` | Nudgarr's logging verbosity — DEBUG, INFO, WARNING, or ERROR. Takes effect immediately without a container restart. Log output goes to stdout and `/config/logs/nudgarr.log`. |
-
-### Page 2 — Backlog Nudges
+### Left card — Page 1: Backlog Nudges
 
 Backlog settings control the optional missing-content search. Disabled by default. See [Radarr & Sonarr Backlog](Radarr-and-Sonarr-Backlog) for full details.
 
 | Setting | Default | Description |
 |---------|---------|-------------|
 | **Radarr Backlog** | Off | Enables missing movie searches for Radarr instances |
-| **Radarr Missing Max** | `1` | Max missing movies to search per sweep |
-| **Radarr Missing Added Days** | `14` | Only search movies added at least this many days ago. `0` disables the filter. |
+| **Radarr Missing Max** | `1` | Max missing movies to search per sweep per instance |
+| **Radarr Missing Added Days** | `14` | Only search movies added at least this many days ago. `0` disables the age filter. |
 | **Sonarr Backlog** | Off | Enables missing episode searches for Sonarr instances |
-| **Sonarr Missing Max** | `1` | Max missing episodes to search per sweep |
-| **Sonarr Missing Added Days** | `14` | Only search episodes added at least this many days ago. `0` disables the filter. |
+| **Sonarr Missing Max** | `1` | Max missing episodes to search per sweep per instance |
 
-### Page 2 — Auto-Exclusion
+> **Note:** Sonarr does not have a Missing Added Days filter — that setting is Radarr only.
+
+Page 1 also contains the **Per-Instance Overrides** toggle under "For the Arr-tists". Enabling it adds an Overrides tab to the main navigation. See [Per-Instance Overrides](Per-Instance-Overrides) for full details.
+
+### Left card — Page 2: Auto-Exclusion
 
 | Setting | Default | Description |
 |---------|---------|-------------|
 | **Auto-Exclude Movies After** | `0` | Auto-exclude a movie after this many searches with no confirmed import. `0` disables auto-exclusion for Radarr entirely and greys out the Unexclude Days field. |
-| **Auto-Unexclude Movies After (days)** | `0` | Automatically remove a movie from auto-exclusions after this many days, making it eligible for searching again. `0` means auto-excluded movies stay excluded until manually removed. Only active when Auto-Exclude Movies is above `0`. |
+| **Unexclude Movies After (days)** | `0` | Automatically remove a movie from auto-exclusions after this many days, making it eligible for searching again. `0` means auto-excluded movies stay excluded until manually removed. Only active when the threshold above is above `0`. |
 | **Auto-Exclude Shows After** | `0` | Auto-exclude a show after this many searches with no confirmed import. `0` disables auto-exclusion for Sonarr entirely. |
-| **Auto-Unexclude Shows After (days)** | `0` | Automatically remove a show from auto-exclusions after this many days. `0` means auto-excluded shows stay excluded until manually removed. Only active when Auto-Exclude Shows is above `0`. |
+| **Unexclude Shows After (days)** | `0` | Automatically remove a show from auto-exclusions after this many days. `0` means auto-excluded shows stay excluded until manually removed. |
 
-> **Import check interval and auto-exclusion:** Auto-exclusion evaluates titles at the end of each import check cycle, not during the sweep. If your import check interval is longer than your cron schedule, a title may accumulate extra searches before it is evaluated. To keep auto-exclusion responsive, set the import check interval equal to or shorter than your cron schedule.
-
----
-
-## Authentication
+### Right card — always visible
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| **Auth Enabled** | On | Requires login before accessing the UI. Disabling removes the login screen entirely. |
-| **Username** | *(empty)* | Login username |
-| **Password** | *(empty)* | Login password — stored as a PBKDF2-HMAC-SHA256 hash |
-| **Session Duration (minutes)** | `30` | How long a login session lasts before requiring re-authentication |
+| **State Retention (days)** | `180` | History and cooldown entries older than this are pruned on the next sweep. `0` disables pruning. |
+| **Import Check (minutes)** | `120` | How often Nudgarr polls Radarr/Sonarr to confirm imports. Runs on its own independent timer. Also triggers the auto-exclusion evaluation after each cycle. |
+| **Require Login** | On | Requires login before accessing the UI. Disabling removes the login screen entirely. |
+| **Session Timeout (minutes)** | `30` | Minutes of inactivity before requiring re-login. |
+| **Show Support Link** | On | Controls whether the donate/support link appears in the header. |
+| **Log Level** | `INFO` | Nudgarr's logging verbosity — DEBUG, INFO, WARNING, or ERROR. Takes effect immediately without a container restart. Log output goes to stdout and `/config/logs/nudgarr.log`. |
+
+> **Onboarding:** A **Replay** button under UI Preferences lets you re-run the first-run walkthrough at any time.
+
+> **Import check interval and auto-exclusion:** Auto-exclusion evaluates titles at the end of each import check cycle, not during the sweep. If your import check interval is longer than your cron schedule, a title may accumulate extra searches before it is evaluated. To keep auto-exclusion responsive, set the import check interval equal to or shorter than your cron schedule.
 
 > If you forget your password, stop the container, delete `nudgarr-config.json`, and restart — Nudgarr will re-run onboarding. You will need to re-enter all settings.
+
+### Danger Zone
+
+At the bottom of the Advanced tab. All actions are irreversible.
+
+| Button | What it does |
+|--------|--------------|
+| **Reset Config** | Resets all settings to factory defaults. Your history and database are preserved. |
+| **Reset Auto-Exclusions** | Removes all auto-excluded entries. Manual exclusions are not affected. |
+| **Clear History** | Deletes all search history entries. Cooldown records are removed — all items become immediately eligible for searching. |
+| **Clear Stats** | Deletes all confirmed import entries from the Imports tab. Lifetime Movies and Episodes totals are not affected. |
+| **Clear Log** | Truncates the active `nudgarr.log` to zero bytes. The log resumes writing immediately. Rotation backups are unaffected. |
 
 ---
 

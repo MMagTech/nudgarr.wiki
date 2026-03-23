@@ -38,7 +38,7 @@ On mobile, Exclusions are managed from within the **History** tab:
 
 ### Desktop
 
-Open the **Advanced** tab and find the Exclusions section. Each excluded title has a **Remove** button. Removing it immediately makes the title eligible for future sweeps.
+Open the **History** tab, click the **Exclusions** pill to activate the exclusions filter, and click **Remove** on any row. The title is immediately eligible for future searches.
 
 ### Mobile
 

@@ -21,7 +21,7 @@ Backlog is off by default. To enable it:
 1. Open **Advanced**
 2. Navigate to **page 2** using the **›** arrow
 3. Toggle **Radarr Backlog** and/or **Sonarr Backlog** to on
-4. Adjust **Missing Max** and **Missing Added Days** as needed
+4. Adjust **Missing Max** as needed (and **Missing Added Days** for Radarr)
 5. Save
 
 ---
@@ -34,11 +34,11 @@ The maximum number of missing items to search per sweep, per app. This is a sepa
 
 Setting Missing Max to `0` effectively disables backlog searches even when the toggle is on.
 
-### Missing Added Days
+### Missing Added Days (Radarr only)
 
-Nudgarr only considers items that were added to your library at least this many days ago. This filter exists to give your normal RSS grabber a reasonable window to find new releases before Nudgarr steps in.
+For Radarr, Nudgarr only considers missing movies that were added to your library at least this many days ago. **This filter does not apply to Sonarr** — all missing episodes are eligible regardless of when they were added. This filter exists to give your normal RSS grabber a reasonable window to find new releases before Nudgarr steps in.
 
-**Example:** With the default of `14`, a movie added to Radarr yesterday will not be included in backlog searches. A movie added 15 days ago will be eligible.
+**Example:** With the default of `14`, a movie added to Radarr yesterday will not be included in backlog searches. A movie added 15 days ago will be eligible. Sonarr episodes have no equivalent filter.
 
 Setting this to `0` disables the age filter — all missing items are eligible regardless of when they were added.
 
@@ -60,7 +60,7 @@ In the History tab, Backlog searches appear with the label **Backlog**. Cutoff U
 
 ## Recommendations
 
-- Start with the defaults (`Missing Max: 1`, `Missing Added Days: 14`) and see how your indexers respond before increasing the cap.
+- Start with the defaults (`Missing Max: 1` for both, `Missing Added Days: 14` for Radarr) and see how your indexers respond before increasing the cap.
 - If you have a large backlog and want Nudgarr to work through it steadily, increasing `Missing Max` to 3–5 with Random sample mode spreads searches across different titles over time.
 - If you prefer to work through backlog in a specific order, use Oldest Added to prioritise the longest-waiting items, or Newest Added to keep recent additions top of mind.
 - The cooldown applies to backlog items the same as to Cutoff Unmet — if a missing movie was just searched, it won't be searched again until the cooldown window expires.
