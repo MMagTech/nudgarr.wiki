@@ -37,6 +37,12 @@ A confirmed successful download and import of a searched item. Nudgarr tracks im
 **Import Check Interval**
 How often (in minutes) the import check loop runs. Runs on its own independent timer — not tied to the sweep schedule. Default is 120 minutes.
 
+**Intel Tab**
+A read-only lifetime performance dashboard available on the desktop UI. Shows a Library Score, Search Health metrics, Instance Performance table, Stuck Items list, Exclusion Intel, Library Age vs Success chart, Quality Iteration, and Sweep Efficiency. Desktop only — not available in the mobile UI. See [Intel](Intel).
+
+**Intel Aggregate**
+A protected single-row database table (`intel_aggregate`) that accumulates lifetime Intel metrics and is never cleared by Clear History, Clear Stats, or retention pruning. Only Reset Intel in the Danger Zone resets it. Intel data begins accumulating immediately from the first sweep after installation or after a reset.
+
 **Instance**
 A single Radarr or Sonarr installation configured in Nudgarr. You can add multiple instances — for example, a standard and a 4K Radarr. Each instance is processed independently and has its own health indicator.
 
@@ -45,6 +51,12 @@ A per-instance indicator showing whether Nudgarr was able to successfully commun
 
 **Jitter**
 A random additional delay added on top of the sleep between batches. Prevents Nudgarr from making API calls at perfectly predictable intervals, which can help avoid indexer rate limiting.
+
+**Library Score**
+A single 0–100 composite number shown in the Intel tab representing overall Nudgarr health. Weighted from four components: success rate (40%), turnaround (25%), stuck items (20%), and sweep efficiency (15%). Shows "Building…" until a minimum data threshold has accumulated.
+
+**Maintenance Window**
+A configurable time window during which scheduled sweeps are suppressed. Configured in Settings → Scheduler. Manual Run Now is never affected. Only applies to cron-triggered fires on the selected days of the week.
 
 **Max per Run**
 The maximum number of items Nudgarr will search in a single sweep for a given type. **Max Movies per Run** applies to Cutoff Unmet movies; **Max Episodes per Run** applies to Cutoff Unmet episodes. **Missing Max** applies separately to Backlog searches.
@@ -72,6 +84,12 @@ A fixed wait (in seconds) between batches during a sweep. Combined with Jitter t
 
 **State Retention**
 The number of days Nudgarr keeps history and cooldown records. Entries older than this threshold are pruned automatically. Default is 180 days. Set to `0` to disable pruning.
+
+**Stuck Items**
+Items that have been searched at or above the auto-exclusion threshold but have not been confirmed imported and have not yet been auto-excluded. Surfaced in the Intel tab as an actionable list. Only defined when auto-exclusion thresholds are enabled — shows N/A when both thresholds are 0.
+
+**Calibration Signal**
+An Intel metric showing how many auto-excluded titles eventually imported after being given a second chance via auto-unexclude timer or manual deletion. Used to assess whether the auto-exclusion threshold is set appropriately for the library. Requires completed exclude-then-unexclude cycles to produce a meaningful result.
 
 **Sweep**
 One full pass of Nudgarr across all enabled instances — fetching Cutoff Unmet lists, applying filters, and triggering searches. Sweeps run on the cron schedule or on demand.

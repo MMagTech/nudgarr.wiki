@@ -6,6 +6,7 @@
 - [Settings Reference](Settings-Reference)
 - [Per-Instance Overrides](Per-Instance-Overrides)
 - [Filters](Filters)
+- [Intel](Intel)
 - [Radarr & Sonarr Backlog](Radarr-and-Sonarr-Backlog)
 - [Exclusions](Exclusions)
 - [Notifications (Apprise)](Notifications)

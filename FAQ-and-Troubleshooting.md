@@ -109,6 +109,52 @@ Deleting an instance removes it from sweeps and health checks but does not remov
 
 ---
 
+## Intel
+
+### The Library Score says "Building…"
+
+This is expected on a fresh install or after a Reset Intel. The score waits until 10 confirmed imports or 30 completed sweep runs have accumulated before calculating. All other Intel cards still display data where available during this period — only the score itself holds back.
+
+### My Intel data looks wrong after Clear History or Clear Stats
+
+Intel data is stored in a protected aggregate that is not touched by Clear History or Clear Stats. If the numbers look unexpected after a clear, the Intel aggregate still holds the accumulated data from before the clear — which is the correct behaviour. The live tables (search history, stat entries) and the Intel aggregate will now be out of sync for metrics like success rate that compare both. This is expected and will rebalance over time as data re-accumulates.
+
+If you want a fully clean slate for both, use **Advanced → Danger Zone → Reset Intel** after clearing history and stats.
+
+### The Calibration Signal says "not enough cycles yet"
+
+The calibration signal requires a full exclude-then-unexclude-then-import cycle to have occurred at least a few times before it can produce a meaningful result. If auto-exclusion has been running but the unexclude window has not yet fired (or thresholds are set to 0 so auto-unexclude never runs), there will be no completed cycles in the data yet. Give it time — the signal improves as cycles accumulate.
+
+### Stuck Items shows N/A
+
+This means both auto-exclusion thresholds (movies and shows) are set to 0, which disables auto-exclusion entirely. Stuck items are defined relative to your threshold — without a threshold, the concept of "stuck" has no reference point. Enable auto-exclusion thresholds in Advanced → page 2 to surface stuck items.
+
+### How do I reset all Intel data?
+
+Open **Advanced → Danger Zone → Reset Intel**. A confirmation dialog describes exactly what will be cleared before the action runs. Intel data begins accumulating again immediately on the next sweep. This does not affect search history, confirmed imports, exclusions, or sweep lifetime counters.
+
+### Does Intel work if I have multiple instances?
+
+Yes. All metrics aggregate across all instances by default. The Instance Performance table and Sweep Efficiency card break results down per instance so you can compare them directly. The Library Age vs Success chart and Quality Iteration cards combine data across all instances.
+
+---
+
+## Maintenance Window
+
+### Nudgarr swept during my maintenance window
+
+Check that at least one day of the week is selected in the maintenance window configuration. If no days are selected, the window has no effect even when the toggle is on. Also confirm the start and end times are in 24-hour HH:MM format and that the `TZ` environment variable is set correctly so the container clock matches your local time.
+
+### My maintenance window spans midnight but sweeps still fire overnight
+
+Overnight ranges are supported — a window from 23:00 to 07:00 stays active until 07:00 the following morning. Check that both times are set correctly and that the days selected include the day the sweep is firing on. The hint line beneath the time inputs in Settings will confirm the window is being interpreted correctly.
+
+### Does the maintenance window affect Run Now?
+
+No. Run Now always fires immediately regardless of the maintenance window. Suppression applies only to cron-triggered sweeps.
+
+---
+
 ## Auto-Exclusion
 
 ### Auto-exclusion isn't triggering when I expect it to

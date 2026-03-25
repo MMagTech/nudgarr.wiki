@@ -24,6 +24,7 @@ Nudgarr respects your indexers. Searches are rate-limited by configurable cooldo
 | [Setup & Configuration](Setup-and-Configuration) | Docker Compose, environment variables, first run |
 | [Settings Reference](Settings-Reference) | Every setting explained |
 | [How Nudgarr Works](How-Nudgarr-Works) | Sweep lifecycle, cooldowns, scheduling |
+| [Intel](Intel) | Lifetime performance dashboard — Library Score, Search Health, Exclusion Intel, and more |
 | [Radarr & Sonarr Backlog](Radarr-and-Sonarr-Backlog) | Backlog Nudge feature in depth |
 | [Exclusions](Exclusions) | Excluding titles from future searches |
 | [Notifications (Apprise)](Notifications) | Push notification setup and supported services |
@@ -66,6 +67,7 @@ Some features are only accessible from the full desktop UI (500px wide or wider)
 - Notifications tab — Apprise URL configuration
 - Advanced tab — Danger Zone, diagnostics, log level, state retention, import check interval
 - Filters tab — desktop version with full card layout
+- Intel tab — lifetime performance dashboard (desktop only, no mobile equivalent)
 
 For initial setup and advanced configuration, use a desktop browser. Day-to-day use and monitoring work fully from mobile.
 
@@ -75,7 +77,7 @@ For initial setup and advanced configuration, use a desktop browser. Day-to-day 
 
 | | |
 |---|---|
-| **Current version** | v4.1.0 |
+| **Current version** | v4.2.0 |
 | **Docker Hub** | `mmagtech/nudgarr:latest` |
 | **GHCR** | `ghcr.io/mmagtech/nudgarr:latest` |
 | **Default port** | 8085 |

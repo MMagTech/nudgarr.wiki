@@ -16,6 +16,19 @@ This page documents every setting available in Nudgarr, grouped by tab. All sett
 
 > **Note:** Nudgarr does not sweep on startup. The first sweep fires when the cron expression next matches, or immediately if you press Run Now.
 
+#### Maintenance Window
+
+Scheduled sweeps can be suppressed during a defined time window each week. Manual **Run Now** is never affected — suppression applies only to cron-triggered fires.
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| **Enable Maintenance Window** | Off | Toggle to activate the window. When off, all other maintenance window fields are greyed out and the window has no effect. |
+| **Start Time** | *(empty)* | Time in 24-hour HH:MM format when the suppression window begins. |
+| **End Time** | *(empty)* | Time in 24-hour HH:MM format when the suppression window ends. Overnight ranges are supported — a window from 23:00 to 07:00 stays active past midnight until 07:00. |
+| **Days** | *(none)* | Individual day-of-week pill toggles (Mon through Sun). The window only suppresses sweeps on the selected days. If no days are selected the feature has no effect even when enabled. |
+
+A hint line below the time inputs describes the active window once both times and at least one day are set, and explicitly flags overnight ranges. Suppressed sweeps are logged at INFO level.
+
 #### Cron syntax
 
 Nudgarr uses standard 5-field cron: `minute hour day-of-month month day-of-week`
@@ -121,9 +134,10 @@ At the bottom of the Advanced tab. All actions are irreversible.
 |--------|--------------|
 | **Reset Config** | Resets all settings to factory defaults. Your history and database are preserved. |
 | **Reset Auto-Exclusions** | Removes all auto-excluded entries. Manual exclusions are not affected. |
-| **Clear History** | Deletes all search history entries. Cooldown records are removed — all items become immediately eligible for searching. |
-| **Clear Stats** | Deletes all confirmed import entries from the Imports tab. Lifetime Movies and Episodes totals are not affected. |
+| **Clear History** | Deletes all search history entries. Cooldown records are removed — all items become immediately eligible for searching. Intel data is not affected. |
+| **Clear Stats** | Deletes all confirmed import entries from the Imports tab. Lifetime Movies and Episodes totals are not affected. Intel data is not affected. |
 | **Clear Log** | Truncates the active `nudgarr.log` to zero bytes. The log resumes writing immediately. Rotation backups are unaffected. |
+| **Reset Intel** | Permanently clears all Intel dashboard data — resets the lifetime aggregate to zero and deletes all exclusion event history. Intel data begins accumulating again immediately on the next sweep. Does not affect search history, confirmed imports, exclusions, or any other data. |
 
 ---
 
