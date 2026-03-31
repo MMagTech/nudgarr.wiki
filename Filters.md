@@ -38,7 +38,7 @@ Filtered items do not appear in History — they are removed before any record i
 
 ## Configuring filters
 
-### Desktop
+## Configuring filters
 
 1. Open the **Filters** tab (between Settings and Sweep in the main navigation)
 2. For the Radarr or Sonarr box, select the instance from the dropdown (if you have multiple)
@@ -51,15 +51,6 @@ Filtered items do not appear in History — they are removed before any record i
 Each box saves independently. Applying Radarr filters does not affect Sonarr and vice versa. Switching instances within a box clears the loaded state for that box — load and apply per instance.
 
 **Pending changes:** If you navigate away from the Filters tab with unsaved changes, a proceed/cancel dialog appears. Changes are not saved until you click Apply.
-
-### Mobile (landscape)
-
-1. Rotate to landscape to open the landscape nav
-2. Tap **⊘ Filters** (fourth nav tab)
-3. The left rail lists all configured instances — tap one to open its panel
-4. Tap **Load** in the footer to fetch tags and profiles from that instance
-5. Tap any tag or profile to toggle it excluded — pills appear above the list
-6. Tap **Apply** in the footer to save — the amber save dot in the header confirms the write
 
 ---
 

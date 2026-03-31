@@ -98,7 +98,7 @@ Navigate to `http://<your-host>:8085`. On first run, Nudgarr will walk you throu
 Nudgarr drops privileges and runs as the user you specify so that files written to `/config` are owned correctly.
 
 | Platform | Typical values |
-|----------|---------------|
+|----------|----------------|
 | Linux | `PUID=1000` `PGID=1000` |
 | Unraid | `PUID=99` `PGID=100` (nobody:users) |
 | Synology | Match your DSM user — check with `id` over SSH |
@@ -112,7 +112,7 @@ Nudgarr drops privileges and runs as the user you specify so that files written 
 | `/config/nudgarr-config.json` | All application settings |
 | `/config/nudgarr.db` | SQLite database — history, stats, exclusions, and app state |
 | `/config/logs/nudgarr.log` | Rotating log file — 5 MB per file, 3 backups, 20 MB total cap |
-| `/config/nudgarr-secret.key` | Persisted session secret — auto-created on first start so sessions survive container restarts |
+| `/config/nudgarr-secret.key` | Persisted session secret — auto-created on first start |
 
 Both files are created automatically on first start if they do not exist.
 
@@ -127,21 +127,26 @@ docker compose pull
 docker compose up -d
 ```
 
+### Upgrading to v4.2.0
+
+No config changes required for most settings. New config keys introduced in v4.2.0 are automatically written with safe defaults on first load:
+
+- `radarr_cutoff_enabled` and `sonarr_cutoff_enabled` default to `True` — existing installs are unaffected
+- **Migration note:** If you previously set `radarr_max_movies_per_run` or `sonarr_max_episodes_per_run` to `0` as a way to disable Cutoff Unmet searches, Nudgarr will detect this on upgrade, set the corresponding enabled toggle to `False`, and reset the max to `1`. Your intent is preserved — Cutoff Unmet will be off for that app after the upgrade.
+
+A hard refresh (Ctrl+Shift+R / Cmd+Shift+R) after upgrading is recommended to ensure fresh JS and CSS are loaded.
+
 ### Upgrading to v4.1.0
 
 No config changes required. No data migration needed. Pull the new image and restart. Static assets now include version query strings — browsers will automatically receive fresh JS and CSS without a hard refresh.
 
 ### Upgrading to v4.0.0
 
-No config changes required. No data migration needed. Pull the new image and restart. A one-time hard refresh (Ctrl+Shift+R) may be needed after the upgrade to clear cached static files.
+No config changes required. No data migration needed. Pull the new image and restart. A one-time hard refresh may be needed after the upgrade to clear cached static files.
 
 ### Upgrading from v3.1.x or earlier
 
 Upgrade to v3.2.0 first, then to v4.0.0. The SQLite migration that moves data from legacy JSON files ran in v3.1.0 and v3.2.0. v4.0.0 assumes all installs are already on the current schema — direct upgrades from pre-v3.2.0 installs are not supported and data will not be migrated automatically.
-
-### Upgrading from v2.x
-
-No config changes are required. The mobile layout activates automatically on devices under 500px wide. The onboarding flow will not re-run — your existing config is preserved.
 
 ---
 

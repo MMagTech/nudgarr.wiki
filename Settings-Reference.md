@@ -2,6 +2,8 @@
 
 This page documents every setting available in Nudgarr, grouped by tab. All settings are stored in `/config/nudgarr-config.json` and are also editable via the web UI.
 
+Tab order: **Instances · Overrides · Settings · CF Score · Filters · Sweep · History · Imports · Intel · Notifications · Advanced**
+
 ---
 
 ## Settings tab
@@ -24,17 +26,23 @@ Scheduled sweeps can be suppressed during a defined time window each week. Manua
 |---------|---------|-------------|
 | **Enable Maintenance Window** | Off | Toggle to activate the window. When off, all other maintenance window fields are greyed out and the window has no effect. |
 | **Start Time** | *(empty)* | Time in 24-hour HH:MM format when the suppression window begins. |
-| **End Time** | *(empty)* | Time in 24-hour HH:MM format when the suppression window ends. Overnight ranges are supported — a window from 23:00 to 07:00 stays active past midnight until 07:00. |
-| **Days** | *(none)* | Individual day-of-week pill toggles (Mon through Sun). The window only suppresses sweeps on the selected days. If no days are selected the feature has no effect even when enabled. |
+| **End Time** | *(empty)* | Time in 24-hour HH:MM format when the suppression window ends. Overnight ranges are supported. |
+| **Days** | *(none)* | Individual day-of-week pill toggles (Mon through Sun). The window only suppresses sweeps on the selected days. |
 
-A hint line below the time inputs describes the active window once both times and at least one day are set, and explicitly flags overnight ranges. Suppressed sweeps are logged at INFO level.
+A hint line below the time inputs describes the active window once both times and at least one day are set.
+
+#### Cooldown
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| **Cooldown (Hours)** | `48` | How long Nudgarr waits before searching the same item again. Applies to all three pipelines. `0` disables cooldown entirely — items are eligible for searching every sweep. |
 
 #### Cron syntax
 
 Nudgarr uses standard 5-field cron: `minute hour day-of-month month day-of-week`
 
 | Example | Meaning |
-|---------|---------|
+|---------|---------| 
 | `0 */6 * * *` | Every 6 hours on the clock (default) |
 | `0 * * * *` | Every hour |
 | `30 2 * * *` | Daily at 02:30 container time |
@@ -44,13 +52,36 @@ Use the `TZ` environment variable to make the schedule fire in your local timezo
 
 ---
 
-### Search Limits
+### Cutoff Unmet
+
+Controls the Cutoff Unmet pipeline independently for Radarr and Sonarr.
+
+#### Radarr
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| **Max Movies per Run** | `1` | Maximum number of Cutoff Unmet movies to search per sweep. |
-| **Max Episodes per Run** | `1` | Maximum number of Cutoff Unmet episodes to search per sweep. |
-| **Cooldown (hours)** | `48` | How long Nudgarr waits before searching the same item again. Applies to both Cutoff Unmet and Backlog searches. |
+| **Radarr Cutoff Unmet** | On | Enables the Cutoff Unmet pipeline for Radarr. When off, no Cutoff Unmet searches run for any Radarr instance. The toggle is the on/off switch — Max Per Instance has no effect when this is off. |
+| **Max (Per Instance)** | `1` | Maximum Cutoff Unmet movies to nudge per Radarr instance per sweep. `0` means all eligible items are nudged each run — use with care on large libraries. |
+| **Sample Mode** | `Random` | Controls which eligible Radarr items are picked each run. See [Sample Mode](#sample-mode) below. |
+
+#### Sonarr
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| **Sonarr Cutoff Unmet** | On | Enables the Cutoff Unmet pipeline for Sonarr. When off, no Cutoff Unmet searches run for any Sonarr instance. |
+| **Max (Per Instance)** | `1` | Maximum Cutoff Unmet episodes to nudge per Sonarr instance per sweep. `0` means all eligible items. |
+| **Sample Mode** | `Random` | Controls which eligible Sonarr items are picked each run. |
+
+#### Sample Mode
+
+Applied independently to Radarr and Sonarr for the Cutoff Unmet pipeline. Backlog has its own independent Sample Mode setting in the Advanced tab.
+
+| Mode | Behaviour |
+|------|-----------| 
+| **Random** | Picks items in a random order each run (default) |
+| **Alphabetical** | Picks items sorted A to Z by title |
+| **Oldest Added** | Prioritises items added to your library first |
+| **Newest Added** | Prioritises items added most recently |
 
 ---
 
@@ -64,80 +95,111 @@ Use the `TZ` environment variable to make the schedule fire in your local timezo
 
 ---
 
-### Sample Mode
-
-Controls the order in which eligible items are picked for searching. Set independently for Radarr and Sonarr.
-
-| Mode | Behaviour |
-|------|-----------|
-| **Random** | Picks items in a random order each run (default) |
-| **Alphabetical** | Picks items sorted A → Z by title |
-| **Oldest Added** | Prioritises items added to your library first |
-| **Newest Added** | Prioritises items added most recently |
-
----
-
 ## Advanced tab
 
-The Advanced tab has two areas:
+The Advanced tab is split into two cards side by side.
 
-- **Left card** — split into two pages using the **‹** and **›** arrows at the top
-- **Right card** — always visible, contains Data Retention, Import Check, Security, and UI Preferences
+### Left card — Backlog Nudges and Auto-Exclusion
 
-### Left card — Page 1: Backlog Nudges
+#### Backlog Nudges
 
-Backlog settings control the optional missing-content search. Disabled by default. See [Radarr & Sonarr Backlog](Radarr-and-Sonarr-Backlog) for full details.
+Off by default. See [Radarr & Sonarr Backlog](Radarr-and-Sonarr-Backlog) for full details.
 
 | Setting | Default | Description |
 |---------|---------|-------------|
 | **Radarr Backlog** | Off | Enables missing movie searches for Radarr instances |
-| **Radarr Missing Max** | `1` | Max missing movies to search per sweep per instance |
+| **Radarr Missing Max** | `1` | Max missing movies to nudge per sweep per instance. `0` means all eligible items. |
 | **Radarr Missing Added Days** | `14` | Only search movies added at least this many days ago. `0` disables the age filter. |
+| **Radarr Backlog Sample Mode** | `Random` | Pick order for missing Radarr items. Independent of the Cutoff Unmet Sample Mode. |
+| **Radarr Grace Period (Hours)** | `0` | Wait this many hours after a missing item's availability date before the first search. `0` disables the grace period. |
 | **Sonarr Backlog** | Off | Enables missing episode searches for Sonarr instances |
-| **Sonarr Missing Max** | `1` | Max missing episodes to search per sweep per instance |
+| **Sonarr Missing Max** | `1` | Max missing episodes to nudge per sweep per instance. `0` means all eligible items. |
+| **Sonarr Backlog Sample Mode** | `Random` | Pick order for missing Sonarr items. Independent of the Cutoff Unmet Sample Mode. |
 
-> **Note:** Sonarr does not have a Missing Added Days filter — that setting is Radarr only.
+> **Note:** Sonarr does not have a Missing Added Days filter or Grace Period — those settings are Radarr only.
 
-Page 1 also contains the **Per-Instance Overrides** toggle under "For the Arr-tists". Enabling it adds an Overrides tab to the main navigation. See [Per-Instance Overrides](Per-Instance-Overrides) for full details.
-
-### Left card — Page 2: Auto-Exclusion
+#### Auto-Exclusion
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| **Auto-Exclude Movies After** | `0` | Auto-exclude a movie after this many searches with no confirmed import. `0` disables auto-exclusion for Radarr entirely and greys out the Unexclude Days field. |
-| **Unexclude Movies After (days)** | `0` | Automatically remove a movie from auto-exclusions after this many days, making it eligible for searching again. `0` means auto-excluded movies stay excluded until manually removed. Only active when the threshold above is above `0`. |
-| **Auto-Exclude Shows After** | `0` | Auto-exclude a show after this many searches with no confirmed import. `0` disables auto-exclusion for Sonarr entirely. |
-| **Unexclude Shows After (days)** | `0` | Automatically remove a show from auto-exclusions after this many days. `0` means auto-excluded shows stay excluded until manually removed. |
+| **Auto-Exclude Movies After** | `0` | Auto-exclude a movie after this many searches with no confirmed import. `0` disables auto-exclusion for Radarr entirely. |
+| **Unexclude Movies After (days)** | `0` | Automatically remove a movie from auto-exclusions after this many days. `0` means excluded until manually removed. Only active when the threshold above is above `0`. |
+| **Auto-Exclude Shows After** | `0` | Auto-exclude a show after this many searches with no confirmed import. `0` disables auto-exclusion for Sonarr. |
+| **Unexclude Shows After (days)** | `0` | Automatically remove a show from auto-exclusions after this many days. |
 
-### Right card — always visible
+### Right card — Pipelines, Data, Security, and Preferences
+
+#### For the Arr-tists
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| **Per-Instance Overrides** | Off | Enables per-instance override configuration. Adds an Overrides tab to the navigation. See [Per-Instance Overrides](Per-Instance-Overrides). |
+
+#### Pipelines
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| **CF Score Scan** | Off | Enables the CF Score pipeline. Adds the CF Score tab to the navigation. See [CF Score](CF-Score). |
+
+#### Data Retention
 
 | Setting | Default | Description |
 |---------|---------|-------------|
 | **State Retention (days)** | `180` | History and cooldown entries older than this are pruned on the next sweep. `0` disables pruning. |
-| **Import Check (minutes)** | `120` | How often Nudgarr polls Radarr/Sonarr to confirm imports. Runs on its own independent timer. Also triggers the auto-exclusion evaluation after each cycle. |
-| **Require Login** | On | Requires login before accessing the UI. Disabling removes the login screen entirely. |
-| **Session Timeout (minutes)** | `30` | Minutes of inactivity before requiring re-login. |
-| **Show Support Link** | On | Controls whether the donate/support link appears in the header. |
-| **Log Level** | `INFO` | Nudgarr's logging verbosity — DEBUG, INFO, WARNING, or ERROR. Takes effect immediately without a container restart. Log output goes to stdout and `/config/logs/nudgarr.log`. |
 
-> **Onboarding:** A **Replay** button under UI Preferences lets you re-run the first-run walkthrough at any time.
+#### Stats
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| **Import Check (minutes)** | `120` | How often Nudgarr polls Radarr/Sonarr to confirm imports. Runs on its own independent timer. Also triggers the auto-exclusion evaluation after each cycle. |
+
+#### Security
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| **Require Login** | On | Requires login before accessing the UI. |
+| **Session Timeout (minutes)** | `30` | Minutes of inactivity before requiring re-login. |
+
+#### UI Preferences
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| **Onboarding** | — | A **Replay** button that re-runs the first-run walkthrough. |
+| **Show Support Link** | On | Controls whether the donate/support link appears in the header. |
 
 > **Import check interval and auto-exclusion:** Auto-exclusion evaluates titles at the end of each import check cycle, not during the sweep. If your import check interval is longer than your cron schedule, a title may accumulate extra searches before it is evaluated. To keep auto-exclusion responsive, set the import check interval equal to or shorter than your cron schedule.
 
 > If you forget your password, stop the container, delete `nudgarr-config.json`, and restart — Nudgarr will re-run onboarding. You will need to re-enter all settings.
 
+---
+
+### Support & Diagnostics
+
+At the bottom left of the Advanced tab.
+
+| Control | What it does |
+|---------|--------------|
+| **Backup All** | Downloads a zip of your config and database |
+| **Log Level** | Sets logging verbosity — DEBUG, INFO, WARNING, or ERROR. Takes effect immediately. |
+| **Download Diagnostic** | Downloads a sanitised diagnostic report for filing issues |
+| **Open Issue** | Opens the GitHub issues page |
+
+---
+
 ### Danger Zone
 
-At the bottom of the Advanced tab. All actions are irreversible.
+At the bottom right of the Advanced tab. All actions are irreversible.
 
 | Button | What it does |
-|--------|--------------|
-| **Reset Config** | Resets all settings to factory defaults. Your history and database are preserved. |
-| **Reset Auto-Exclusions** | Removes all auto-excluded entries. Manual exclusions are not affected. |
+|--------|--------------| 
 | **Clear History** | Deletes all search history entries. Cooldown records are removed — all items become immediately eligible for searching. Intel data is not affected. |
-| **Clear Stats** | Deletes all confirmed import entries from the Imports tab. Lifetime Movies and Episodes totals are not affected. Intel data is not affected. |
-| **Clear Log** | Truncates the active `nudgarr.log` to zero bytes. The log resumes writing immediately. Rotation backups are unaffected. |
-| **Reset Intel** | Permanently clears all Intel dashboard data — resets the lifetime aggregate to zero and deletes all exclusion event history. Intel data begins accumulating again immediately on the next sweep. Does not affect search history, confirmed imports, exclusions, or any other data. |
+| **Clear Imports** | Deletes all confirmed import entries from the Imports tab. Lifetime Movies and Episodes totals are not affected. Intel data is not affected. |
+| **Clear Log** | Truncates the active `nudgarr.log` to zero bytes. The log resumes writing immediately. |
+| **Reset Config** | Resets all settings to factory defaults. Your history and database are preserved. |
+
+> **Clear Exclusions** is on the History tab, not in the Danger Zone. It offers three options: Clear Auto, Clear Manual, or Clear All.
+
+> **Reset Intel** is on the Intel tab directly, not in the Danger Zone.
 
 ---
 
@@ -151,5 +213,5 @@ See [Notifications (Apprise)](Notifications) for full setup instructions.
 | **Apprise URL** | *(empty)* | One or more Apprise-format notification URLs |
 | **Notify on Sweep Complete** | On | Send a notification after each sweep with a summary of searches and skips |
 | **Notify on Import** | On | Send a notification when a confirmed import is detected |
-| **Notify on Auto-Exclusion** | On | Send a notification when a title is auto-excluded, including the title, search count, and instance name |
+| **Notify on Auto-Exclusion** | On | Send a notification when a title is auto-excluded |
 | **Notify on Error** | On | Send a notification when a sweep or instance error occurs |

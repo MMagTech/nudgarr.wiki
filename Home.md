@@ -8,10 +8,13 @@ Nudgarr keeps your Radarr and Sonarr libraries improving automatically — sched
 
 ## What is Nudgarr?
 
-Nudgarr is a self-hosted Docker application that sits alongside your existing Radarr and Sonarr instances and periodically triggers searches on your behalf. It handles two distinct jobs:
+Nudgarr is a self-hosted Docker application that sits alongside your existing Radarr and Sonarr instances and periodically tells them what to search for. It handles three independent pipelines:
 
-- **Cutoff Unmet** — finds items in Radarr/Sonarr's Wanted → Cutoff Unmet queue and triggers a search for a better quality version
-- **Backlog Nudges** — searches missing movies and episodes that have never been grabbed, with configurable age filtering and per-app caps
+- **Cutoff Unmet** — finds items that have a file but have not reached your quality profile cutoff, and tells the Arr to search for a better version. On by default.
+- **Backlog** — searches missing movies and episodes that have never been grabbed. Off by default.
+- **CF Score** — finds monitored files where the custom format score is below the quality profile cutoff and tells the Arr to search for a better-scored release. Off by default.
+
+As sweeps run over time these three pipelines work together. Backlog fills in what is missing. Cutoff Unmet upgrades what you have. CF Score refines what is already good.
 
 Nudgarr respects your indexers. Searches are rate-limited by configurable cooldowns, batch sizes, sleep timers, and jitter. Items already downloading are silently skipped so they never consume a search slot.
 
@@ -22,54 +25,17 @@ Nudgarr respects your indexers. Searches are rate-limited by configurable cooldo
 | Page | What it covers |
 |------|----------------|
 | [Setup & Configuration](Setup-and-Configuration) | Docker Compose, environment variables, first run |
+| [How Nudgarr Works](How-Nudgarr-Works) | Sweep lifecycle, pipelines, cooldowns, scheduling |
 | [Settings Reference](Settings-Reference) | Every setting explained |
-| [How Nudgarr Works](How-Nudgarr-Works) | Sweep lifecycle, cooldowns, scheduling |
-| [Intel](Intel) | Lifetime performance dashboard — Library Score, Search Health, Exclusion Intel, and more |
-| [Radarr & Sonarr Backlog](Radarr-and-Sonarr-Backlog) | Backlog Nudge feature in depth |
+| [Radarr & Sonarr Backlog](Radarr-and-Sonarr-Backlog) | Backlog pipeline in depth |
+| [CF Score](CF-Score) | CF Score pipeline in depth |
+| [Per-Instance Overrides](Per-Instance-Overrides) | Per-instance search behaviour |
+| [Filters](Filters) | Tag and quality profile filtering |
 | [Exclusions](Exclusions) | Excluding titles from future searches |
+| [Intel](Intel) | Lifetime performance dashboard |
 | [Notifications (Apprise)](Notifications) | Push notification setup and supported services |
 | [FAQ & Troubleshooting](FAQ-and-Troubleshooting) | Common questions and fixes |
 | [Glossary](Glossary) | Key terms used throughout the UI and docs |
-
----
-
-## Using Nudgarr on Mobile
-
-Nudgarr has a purpose-built mobile layout that activates automatically on devices under 500px wide. Portrait and landscape are two separate UIs — rotating your device changes what is available to you.
-
-### Portrait
-
-Portrait mode has four tabs in the bottom nav:
-
-| Tab | What it covers |
-|-----|----------------|
-| **Home** | Run Now, schedule toggle, instance health, stats |
-| **Sweep** | Per-instance sweep cards with library and run stats |
-| **History** | Search history and Exclusions inner tab |
-| **Settings** | Cooldown, Cutoff Max, Sample Mode, Auto-Exclusion thresholds, Notifications toggles, Per-Instance Overrides toggle |
-
-### Landscape
-
-Rotating to landscape replaces the portrait UI entirely with a different set of tabs:
-
-| Tab | What it covers |
-|-----|----------------|
-| **Backlog** | Per-instance backlog toggles and missing search controls |
-| **Execution** | Batch size, sleep, jitter, cron schedule |
-| **Overrides** | Per-instance override configuration (requires Per-Instance Overrides enabled) |
-| **Filters** | Tag and quality profile filter configuration per instance |
-
-### What requires desktop
-
-Some features are only accessible from the full desktop UI (500px wide or wider):
-
-- Instances tab — adding, editing, and removing instances
-- Notifications tab — Apprise URL configuration
-- Advanced tab — Danger Zone, diagnostics, log level, state retention, import check interval
-- Filters tab — desktop version with full card layout
-- Intel tab — lifetime performance dashboard (desktop only, no mobile equivalent)
-
-For initial setup and advanced configuration, use a desktop browser. Day-to-day use and monitoring work fully from mobile.
 
 ---
 

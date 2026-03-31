@@ -49,6 +49,7 @@ To send notifications to more than one service, enter each URL on a separate lin
 |---------|---------|---------------|
 | **Sweep Complete** | On | A summary after each sweep showing results per instance. Instances that searched nothing are omitted. Instances with notifications disabled via Per-Instance Override are silently skipped. |
 | **Import Confirmed** | On | A message when a confirmed import is detected, including the title, type (Movie/Episode), and instance name |
+| **Auto-Exclusion** | On | A message when a title is auto-excluded, including the title, search count, and instance name |
 | **Error** | On | A message when a sweep or instance error occurs |
 
 Each trigger can be toggled independently.
@@ -59,7 +60,7 @@ Each trigger can be toggled independently.
 
 ```
 Nudgarr — Sweep Complete
-Radarr-Main — 3 Searched (Cutoff)
+Radarr-Main — 4 Searched (3 Cutoff, 1 CF Score)
 Sonarr-Main — 2 Searched (1 Cutoff, 1 Backlog)
 ```
 
