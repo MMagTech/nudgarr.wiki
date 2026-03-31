@@ -70,3 +70,11 @@ With Per-Instance Overrides enabled, the **Overrides** tab appears at the start 
 ## Notifications Enabled
 
 By default, each instance inherits the global Notifications setting. If you set **Notifications Enabled** on a specific instance via overrides, that instance's notification behaviour is fully independent — you can silence notifications for one instance while keeping them active for others.
+
+---
+
+## What is not overridable
+
+**Auto-exclusion thresholds** are not available as per-instance overrides. Because exclusions apply by title across all instances, a per-instance threshold would risk one instance excluding a title that another instance could still successfully upgrade. For example, a 4K Radarr hitting its threshold for a title would globally exclude it, preventing a standard Radarr from continuing to search for a 1080p version that may have been available.
+
+Configure your global auto-exclusion threshold with your most conservative instance in mind. If you run instances with very different search conditions, err toward a higher threshold so that progress on one instance is not cut short by another hitting its limit first.

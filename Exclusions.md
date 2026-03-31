@@ -115,6 +115,12 @@ The desktop status bar shows a count of unacknowledged auto-exclusions. Clicking
 
 If you save with a threshold changing from a non-zero value to `0` and auto-exclusions currently exist, a popup appears asking what to do with the existing entries. **Keep** leaves them in place. **Clear** removes all auto-exclusion rows immediately.
 
+### Multi-instance setups
+
+Auto-exclusion thresholds are global settings — the same threshold applies across all instances. Exclusions are matched by title and apply everywhere, so a title excluded by one instance is excluded on all instances simultaneously.
+
+In setups with multiple instances searching different quality tiers (for example a standard and a 4K Radarr), be aware that the more aggressive instance hitting its threshold will globally exclude a title, stopping the other instance from continuing to search. Set your global threshold conservatively enough that all instances have a reasonable opportunity to find a result before exclusion fires.
+
 ### Auto-exclusion notifications
 
 A **Notify on Auto-Exclusion** trigger is available in the Notifications tab. When enabled, a notification fires each time a title is auto-excluded, including the title, search count, and instance name.
