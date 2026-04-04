@@ -20,7 +20,7 @@ Tab order: **Instances · Overrides · Settings · CF Score · Filters · Sweep 
 
 #### Maintenance Window
 
-Scheduled sweeps can be suppressed during a defined time window each week. Manual **Run Now** is never affected — suppression applies only to cron-triggered fires.
+Scheduled sweeps can be suppressed during a defined time window each week. Manual **Run Now** is never affected -- suppression applies only to cron-triggered fires. Import checking continues during the window as it only contacts your local Radarr and Sonarr instances, not indexers.
 
 | Setting | Default | Description |
 |---------|---------|-------------|
@@ -82,6 +82,7 @@ Applied independently to Radarr and Sonarr for the Cutoff Unmet pipeline. Backlo
 | **Alphabetical** | Picks items sorted A to Z by title |
 | **Oldest Added** | Prioritises items added to your library first |
 | **Newest Added** | Prioritises items added most recently |
+| **Round Robin** | Picks whoever has been waiting longest since their last search. Items never searched go first in random order. |
 
 ---
 
@@ -110,11 +111,11 @@ Off by default. See [Radarr & Sonarr Backlog](Radarr-and-Sonarr-Backlog) for ful
 | **Radarr Backlog** | Off | Enables missing movie searches for Radarr instances |
 | **Radarr Missing Max** | `1` | Max missing movies to nudge per sweep per instance. `0` means all eligible items. |
 | **Radarr Missing Added Days** | `14` | Only search movies added at least this many days ago. `0` disables the age filter. |
-| **Radarr Backlog Sample Mode** | `Random` | Pick order for missing Radarr items. Independent of the Cutoff Unmet Sample Mode. |
+| **Radarr Backlog Sample Mode** | `Random` | Pick order for missing Radarr items. Independent of the Cutoff Unmet Sample Mode. Options: Random, Alphabetical, Oldest Added, Newest Added, Round Robin. |
 | **Radarr Grace Period (Hours)** | `0` | Wait this many hours after a missing item's availability date before the first search. `0` disables the grace period. |
 | **Sonarr Backlog** | Off | Enables missing episode searches for Sonarr instances |
 | **Sonarr Missing Max** | `1` | Max missing episodes to nudge per sweep per instance. `0` means all eligible items. |
-| **Sonarr Backlog Sample Mode** | `Random` | Pick order for missing Sonarr items. Independent of the Cutoff Unmet Sample Mode. |
+| **Sonarr Backlog Sample Mode** | `Random` | Pick order for missing Sonarr items. Options: Random, Alphabetical, Oldest Added, Newest Added, Round Robin. |
 
 > **Note:** Sonarr does not have a Missing Added Days filter or Grace Period — those settings are Radarr only.
 

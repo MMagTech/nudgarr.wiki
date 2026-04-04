@@ -22,9 +22,6 @@ One of the three Nudgarr pipelines. Searches for monitored items that have never
 **Batch Size**
 The number of items included in a single search API call to Radarr or Sonarr. Larger batches reduce the number of API calls per sweep but may be more likely to trigger indexer rate limits.
 
-**Calibration Signal**
-An Intel metric showing how many auto-excluded titles eventually imported after being given a second chance. Used to assess whether the auto-exclusion threshold is set appropriately.
-
 **CF Score**
 One of the three Nudgarr pipelines. Finds monitored files where the custom format score is below the quality profile cutoff and tells the Arr to search for a better-scored release. Off by default. Requires `cutoffFormatScore` to be set in quality profiles (Sonarr especially). Appears as **CF Score** in the History and Imports tabs. See [CF Score](CF-Score).
 
@@ -47,7 +44,7 @@ A confirmed successful download and import of a previously searched item. Tracke
 How often (in minutes) the import check loop runs independently of the sweep schedule. Default is 120 minutes.
 
 **Intel Tab**
-A read-only lifetime performance dashboard. Shows Library Score, Search Health metrics, Instance Performance, Stuck Items, Exclusion Intel, Library Age vs Success, Quality Iteration, and Sweep Efficiency. See [Intel](Intel).
+A read-only lifetime performance dashboard. Shows Import Summary (turnaround, searches per import, pipeline breakdown), Instance Performance, Upgrade History, CF Score Health, and Exclusion Intel. All numbers are hard facts derived directly from the database. See [Intel](Intel).
 
 **Intel Aggregate**
 A protected single-row database table that accumulates lifetime Intel metrics. Never cleared by Clear History, Clear Imports, or retention pruning. Only Reset Intel resets it.
@@ -60,9 +57,6 @@ A per-instance indicator showing whether Nudgarr was able to successfully commun
 
 **Jitter**
 A random additional delay added on top of the sleep between batches. Prevents predictable API timing patterns.
-
-**Library Score**
-A single 0-100 composite number shown in the Intel tab representing overall Nudgarr health. Weighted from success rate (40%), turnaround (25%), stuck items (20%), and sweep efficiency (15%).
 
 **Maintenance Window**
 A configurable time window during which scheduled sweeps are suppressed. Manual Run Now is never affected.
@@ -86,7 +80,7 @@ Items already present in the Radarr or Sonarr download queue at the time of a sw
 A button that triggers an immediate sweep regardless of the cron schedule.
 
 **Sample Mode**
-The ordering strategy used to pick items for searching. Options are: Random, Alphabetical, Oldest Added, Newest Added. Set independently for each pipeline and each app.
+The ordering strategy used to pick items for searching. Options are: Random, Alphabetical, Oldest Added, Newest Added, Round Robin. CF Score additionally offers Largest Gap First. Set independently for each pipeline and each app.
 
 **Sleep**
 A fixed wait (in seconds) between batches during a sweep. Combined with Jitter to pace API calls.
@@ -94,14 +88,11 @@ A fixed wait (in seconds) between batches during a sweep. Combined with Jitter t
 **State Retention**
 The number of days Nudgarr keeps history and cooldown records. Default is 180 days. `0` disables pruning.
 
-**Stuck Items**
-Items that have been searched at or above the auto-exclusion threshold but have not been confirmed imported and have not yet been auto-excluded. Surfaced in the Intel tab. Only defined when auto-exclusion thresholds are enabled.
-
 **Sweep**
 One full pass of Nudgarr across all enabled instances, running all enabled pipelines. Sweeps run on the cron schedule or on demand via Run Now.
 
 **Turnaround**
-The time between the first search Nudgarr triggered for an item and the confirmed import. Displayed in the Imports tab.
+The time between the first search Nudgarr triggered for an item and the confirmed import. Displayed in human-readable units (30m, 3h, 1d 12h, 8d etc) in the Imports tab and Intel tab.
 
 **Upgraded**
 An import type indicating a quality replacement — the item already existed in the library and a better version was found and imported. Appears as a blue badge in the Imports tab. Triggered by both the Cutoff Unmet and CF Score pipelines.

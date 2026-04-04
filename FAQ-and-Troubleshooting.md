@@ -117,19 +117,35 @@ Deleting an instance removes it from sweeps and health checks but does not remov
 
 ## Intel
 
-### The Library Score says "Building..."
+### Intel shows a building state
 
-Expected on a fresh install or after Reset Intel. The score waits until **25 confirmed imports** or **50 completed sweep runs** have accumulated before calculating. All other Intel cards still display data during this period.
+Expected on a fresh install or after Reset Intel. Intel waits until **25 confirmed imports** or **50 completed sweep runs** have accumulated before displaying data. All cards appear once either threshold is met.
+
+### I pressed Reset Intel and now Intel is in the building state
+
+This is expected. Reset Intel clears the lifetime aggregate back to zero, which puts Intel below the cold start threshold again. Data begins accumulating immediately on the next sweep and import check cycle. Depending on how active your install is, it may take a few sweeps before the threshold is met again.
 
 ### My Intel data looks wrong after Clear History or Clear Imports
 
-Intel data is stored in a protected aggregate that is not touched by Clear History or Clear Imports. If the numbers look unexpected after a clear, the Intel aggregate still holds the accumulated data from before the clear. This is correct behaviour. The live tables and the Intel aggregate will be out of sync for metrics that compare both — this rebalances over time.
+Intel data is stored in a protected aggregate that is not touched by Clear History or Clear Imports. If the numbers look unexpected after a clear, the Intel aggregate still holds the accumulated data from before the clear. This is correct behaviour.
 
 For a fully clean slate, use **Reset Intel** (Intel tab) after clearing history and imports.
 
-### Stuck Items shows N/A
+### CF Score Health is not showing
 
-Both auto-exclusion thresholds are set to 0. Enable auto-exclusion thresholds in the Advanced tab to surface stuck items.
+The CF Score Health card is only visible when CF Score is enabled. Enable it in the Advanced tab to unlock it.
+
+### The Exclusion Intel auto this month count seems wrong
+
+Auto this month counts auto-exclusions since the first of the current calendar month in UTC. If your local timezone is significantly offset from UTC the boundary may appear to shift by several hours. The count resets naturally at the start of each new UTC month without deleting any data.
+
+### My Avg Turnaround shows very fast times like 30m or 58m
+
+This is normal and expected when CF Score is your most active pipeline. CF Score searches files that already exist in your library -- Radarr or Sonarr finds a better-scored release very quickly once told to search, often within minutes. The fast turnaround is the pipeline working correctly, not a display error.
+
+### Upgrade History shows the same quality on both sides of an upgrade path
+
+For example, Bluray-1080p to Bluray-1080p. This is CF Score working correctly. The quality tier did not change but the custom format score improved -- Nudgarr found a better-scored release within the same quality tier. The upgrade path tracks the quality profile tier labels, not the CF score values, so same-tier CF Score upgrades appear as matching labels on both sides.
 
 ---
 
@@ -143,6 +159,10 @@ Check that at least one day of the week is selected and that the `TZ` environmen
 
 No. Run Now always fires immediately regardless of the maintenance window.
 
+### Imports are still confirming during my maintenance window
+
+This is expected. The maintenance window suppresses scheduled sweeps and CF Score syncs only. Import checking continues during the window because it only contacts your local Radarr and Sonarr instances, not indexers. If something started downloading before the window and finishes during it, the import check will still catch it and confirm it promptly.
+
 ---
 
 ## Auto-Exclusion
@@ -150,6 +170,10 @@ No. Run Now always fires immediately regardless of the maintenance window.
 ### Auto-exclusion is not triggering when I expect it to
 
 Auto-exclusion runs inside the import check loop, not during the sweep. A title will not be evaluated until the import check interval elapses after the sweep that pushed it over the threshold. To keep auto-exclusion responsive, set your import check interval equal to or shorter than your cron schedule.
+
+### Titles never got auto-excluded even though they hit the threshold
+
+This was caused by a bug in versions prior to v4.3.0. The queue check used a per-item API endpoint that some Radarr and Sonarr versions silently ignore, causing every candidate to appear as actively downloading and be skipped indefinitely. The fix in v4.3.0 fetches the full queue once per instance instead. Affected titles will be correctly evaluated on the next import check cycle after upgrading.
 
 ### A title was auto-excluded but it did download successfully
 
@@ -166,7 +190,3 @@ On the History tab, click **Clear Exclusions** and select **Clear Auto**. A conf
 ### The UI stopped working after upgrading
 
 Try a hard refresh (Ctrl+Shift+R / Cmd+Shift+R). If still broken, check the container logs for startup errors.
-
-### I upgraded from v3.1.x or earlier
-
-Upgrade to v3.2.0 first, then to v4.0.0. Direct upgrades from pre-v3.2.0 installs are not supported.

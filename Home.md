@@ -43,7 +43,7 @@ Nudgarr respects your indexers. Searches are rate-limited by configurable cooldo
 
 | | |
 |---|---|
-| **Current version** | v4.2.0 |
+| **Current version** | v4.3.0 |
 | **Docker Hub** | `mmagtech/nudgarr:latest` |
 | **GHCR** | `ghcr.io/mmagtech/nudgarr:latest` |
 | **Default port** | 8085 |
