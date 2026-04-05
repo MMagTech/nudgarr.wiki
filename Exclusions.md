@@ -53,9 +53,7 @@ Exclusions are not the right tool for temporarily pausing a title — that is wh
 
 ## Exclusions and Sonarr show-level management
 
-Nudgarr excludes by title only. For Sonarr, excluding a show title will skip all episode searches for that show — but it will not remove it from your Sonarr library or un-monitor it.
-
-If you want to stop Nudgarr from ever touching a show again and stop Sonarr from looking for it in RSS, the right approach is to un-monitor the show (or specific seasons/episodes) in Sonarr directly. Nudgarr only searches monitored content.
+For Sonarr, excluding a title removes that specific episode from future searches. Other episodes in the same show are unaffected.
 
 ---
 
