@@ -8,10 +8,11 @@ This page explains the sweep lifecycle in detail — how Nudgarr decides what to
 
 A **sweep** is one full pass across all enabled instances. Nudgarr runs sweeps on a cron schedule (or on demand via Run Now) and during each sweep it runs up to three independent pipelines in sequence:
 
-1. **Auto-unexclude pass** — removes auto-excluded titles that have aged past the configured threshold before any searching begins
-2. **Cutoff Unmet pipeline** — tells each Arr to search for better quality versions of files that don't meet the quality profile cutoff
-3. **Backlog pipeline** — tells each Arr to search for missing movies and episodes (if enabled)
-4. **CF Score pipeline** — tells each Arr to search for better-scored releases on files that are already at the right quality tier but below the custom format score cutoff (if enabled)
+1. **Queue depth check** — skips the entire sweep if the total download queue across all instances meets or exceeds the configured threshold (if enabled)
+2. **Auto-unexclude pass** — removes auto-excluded titles that have aged past the configured threshold before any searching begins
+3. **Cutoff Unmet pipeline** — tells each Arr to search for better quality versions of files that don't meet the quality profile cutoff
+4. **Backlog pipeline** — tells each Arr to search for missing movies and episodes (if enabled)
+5. **CF Score pipeline** — tells each Arr to search for better-scored releases on files that are already at the right quality tier but below the custom format score cutoff (if enabled)
 
 Each pipeline is independent. They run in sequence during the same sweep but use separate caps, separate history entries, and separate counters on the Sweep tab.
 
@@ -32,13 +33,19 @@ Key behaviours:
 
 ## The sweep lifecycle in detail
 
-### Step 1 — Auto-unexclude pass
+### Step 1 — Queue depth check (if enabled)
+
+If Queue Depth is enabled in Advanced, Nudgarr fetches the current download queue count from each enabled instance before doing anything else. The counts are summed across all instances. If the total meets or exceeds the configured threshold the sweep is skipped entirely -- no auto-unexclude pass, no pipeline work, nothing. A log entry is written and the status bar updates to show the skip. The next scheduled sweep will check again from scratch.
+
+If an instance fails to respond to the queue check it contributes 0 to the sum and a warning is logged. The sweep proceeds based on whatever total could be retrieved.
+
+### Step 2 — Auto-unexclude pass
 
 Before any fetching begins, Nudgarr checks whether any auto-excluded titles have aged past the configured **Unexclude Days** threshold. Titles that qualify are removed from the exclusions list and their search count reset to zero, making them eligible for searching again in this sweep. Manual exclusions are never touched by this pass.
 
 If auto-exclusion is disabled (Unexclude Days = 0), this step completes instantly with nothing to do.
 
-### Step 2 — Cutoff Unmet pipeline
+### Step 3 — Cutoff Unmet pipeline
 
 If the Cutoff Unmet pipeline is enabled for an app (on by default), Nudgarr fetches the full Cutoff Unmet list from each enabled instance. This returns every item that has a file but has not reached the quality cutoff defined in its quality profile. All pages are fetched with no cap — libraries of any size are fully covered.
 
@@ -46,13 +53,13 @@ The full filter chain then applies: exclusions, tag and profile filters, queue s
 
 If the Cutoff Unmet toggle is off for an app, this pipeline is skipped entirely for that app. Queue IDs are still fetched so Backlog and CF Score can skip items already downloading.
 
-### Step 3 — Backlog pipeline (if enabled)
+### Step 4 — Backlog pipeline (if enabled)
 
 If Backlog is enabled for an app, the same process repeats for missing items using the separate **Missing Max** cap. For Radarr, the **Missing Added Days** age filter also applies. Sonarr has no equivalent age filter.
 
 Backlog and Cutoff Unmet searches are independent — they have separate counters and separate history entries. See [Radarr & Sonarr Backlog](Radarr-and-Sonarr-Backlog).
 
-### Step 4 — CF Score pipeline (if enabled)
+### Step 5 — CF Score pipeline (if enabled)
 
 If CF Score is enabled, Nudgarr reads from its pre-built index of monitored files where the custom format score is below the quality profile cutoff. This index is built and maintained by a separate sync process (the CF Score syncer) and is not affected by whether a sweep is running.
 
@@ -60,7 +67,7 @@ CF Score items go through the same cooldown and exclusion filters as other pipel
 
 See [CF Score](CF-Score) for full details on how the index is built and what "below cutoff" means.
 
-### Step 5 — Record history
+### Step 6 — Record history
 
 Every item searched across all three pipelines is recorded in the database with the pipeline type, instance name, title, and timestamp. This record drives the cooldown check on future sweeps. In the History tab, Cutoff Unmet items appear as **Cutoff**, Backlog items as **Backlog**, and CF Score items as **CF Score**.
 
@@ -82,14 +89,15 @@ If the same item is imported more than once (a quality upgrade after an initial 
 
 ## The Sweep tab
 
-The Sweep tab shows a live view of the current or most recent sweep. The top row shows one pipeline card per active pipeline (Cutoff Unmet, Backlog, CF Score). Below that is a summary row with Sweep Health, Last Sweep timing, and Imports Confirmed. The bottom section is a paginated feed of items searched this sweep.
+The Sweep tab shows a live view of the current or most recent sweep. The top row shows one pipeline card per active pipeline (Cutoff Unmet, Backlog, CF Score). Below that is a summary row with Sweep Health, Imports Confirmed, and Last Sweep. The bottom section is a paginated feed of items searched this sweep.
 
 ### Pipeline cards
 
 Each pipeline card shows:
 
-- **Aggregate totals row** — Searched, Cooldown, Capped, Excluded counts across all instances this run
-- **Per instance rows** — the same stats broken down by instance, with a health dot per instance
+- **Last run timestamp** -- top right corner, showing when this pipeline last ran. Blank if it has never run. Persists across restarts.
+- **Aggregate totals row** -- Searched, Cooldown, Capped, Excluded counts across all instances this run
+- **Per instance rows** -- the same stats broken down by instance, with a health dot per instance
 
 The Cutoff Unmet card shows an "Always On" badge when the pipeline is enabled for both apps, or a per-app state if one app has it toggled off. Backlog and CF Score show Enabled or Disabled based on their global toggle.
 
@@ -97,15 +105,15 @@ When a pipeline is disabled for an instance, that instance row shows a Disabled 
 
 ### Sweep Health card
 
-Shows whether all instances responded successfully on the last sweep. Includes Lifetime Runs, Avg per Run, Last Error, and the instance ratio (e.g. 3/3 healthy).
-
-### Last Sweep card
-
-Shows when the last sweep completed, when the next run is scheduled, and lifetime totals for runs and items searched.
+Shows the health banner (All Instances Healthy, Instance(s) Unreachable, or Sweep Failed) with a Stats section showing Lifetime Runs and Avg / Run. Lifetime Runs is the total number of sweeps completed since install. Avg / Run is the average number of items searched per sweep across all time.
 
 ### Imports Confirmed card
 
-Shows the count of items confirmed imported since the last sweep ran, broken down by movies and shows. Lifetime imports total is shown at the bottom.
+Shows the count of items confirmed imported since the last sweep ran. When imports exist, a Per Instance section shows Movies (Radarr) and Episodes (Sonarr) separately. When nothing was imported this sweep, a zero state is shown.
+
+### Last Sweep card
+
+Shows when the last sweep completed and when the next run is scheduled.
 
 ### Searched This Sweep feed
 

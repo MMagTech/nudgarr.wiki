@@ -51,6 +51,7 @@ To send notifications to more than one service, enter each URL on a separate lin
 | **Import Confirmed** | On | A message when a confirmed import is detected, including the title, type (Movie/Episode), and instance name |
 | **Auto-Exclusion** | On | A message when a title is auto-excluded, including the title, search count, and instance name |
 | **Error** | On | A message when a sweep or instance error occurs |
+| **Queue Depth** | On | A message when a sweep is skipped because the total download queue meets or exceeds the configured threshold. Fires every time a sweep is skipped. Sweep Complete handles recovery when the next sweep runs successfully. |
 
 Each trigger can be toggled independently.
 

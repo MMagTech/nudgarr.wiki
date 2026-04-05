@@ -128,7 +128,7 @@ Off by default. See [Radarr & Sonarr Backlog](Radarr-and-Sonarr-Backlog) for ful
 | **Auto-Exclude Shows After** | `0` | Auto-exclude a show after this many searches with no confirmed import. `0` disables auto-exclusion for Sonarr. |
 | **Unexclude Shows After (days)** | `0` | Automatically remove a show from auto-exclusions after this many days. |
 
-### Right card — Pipelines, Data, Security, and Preferences
+### Right card — Sweep Controls, Data, Security, and Preferences
 
 #### For the Arr-tists
 
@@ -136,11 +136,13 @@ Off by default. See [Radarr & Sonarr Backlog](Radarr-and-Sonarr-Backlog) for ful
 |---------|---------|-------------|
 | **Per-Instance Overrides** | Off | Enables per-instance override configuration. Adds an Overrides tab to the navigation. See [Per-Instance Overrides](Per-Instance-Overrides). |
 
-#### Pipelines
+#### Sweep Controls
 
 | Setting | Default | Description |
 |---------|---------|-------------|
 | **CF Score Scan** | Off | Enables the CF Score pipeline. Adds the CF Score tab to the navigation. See [CF Score](CF-Score). |
+| **Queue Depth** | Off | When enabled, Nudgarr fetches the total download queue count across all enabled instances before each sweep. If the total meets or exceeds the threshold the sweep is skipped entirely. The threshold must be 1 or higher. Failed instance queue checks contribute 0 to the total so a temporarily unreachable instance does not block the sweep. |
+| **Queue Depth Threshold** | `10` | The queue count at which a sweep is skipped. Only active when Queue Depth is enabled. |
 
 #### Data Retention
 
@@ -165,7 +167,7 @@ Off by default. See [Radarr & Sonarr Backlog](Radarr-and-Sonarr-Backlog) for ful
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| **Onboarding** | — | A **Replay** button that re-runs the first-run walkthrough. |
+| **Default Tab** | `Sweep` | Tab shown when opening Nudgarr on a new browser or device. Within the same browser Nudgarr always remembers the last tab you visited. Falls back to Sweep if the selected tab is not currently visible. |
 | **Show Support Link** | On | Controls whether the donate/support link appears in the header. |
 
 > **Import check interval and auto-exclusion:** Auto-exclusion evaluates titles at the end of each import check cycle, not during the sweep. If your import check interval is longer than your cron schedule, a title may accumulate extra searches before it is evaluated. To keep auto-exclusion responsive, set the import check interval equal to or shorter than your cron schedule.
