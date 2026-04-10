@@ -6,7 +6,7 @@ The Intel tab is a read-only lifetime performance dashboard built from hard fact
 
 ## Getting here
 
-Open the **Intel** tab in the navigation bar, between Imports and Notifications.
+Open the **Intel** panel in the sidebar, in the Monitor group between Library and Instances.
 
 ---
 

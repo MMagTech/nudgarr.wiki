@@ -40,7 +40,7 @@ Filtered items do not appear in History — they are removed before any record i
 
 ## Configuring filters
 
-1. Open the **Filters** tab (between Settings and Sweep in the main navigation)
+1. Open the **Filters** panel in the sidebar (under the Configure group)
 2. For the Radarr or Sonarr box, select the instance from the dropdown (if you have multiple)
 3. Click **Load Tags & Profiles** — Nudgarr fetches the current tags and profiles live from that instance
 4. Click any tag or profile in the list to mark it as excluded — it appears as a pill above the list
@@ -127,7 +127,7 @@ These two features are complementary but distinct.
 |---|---|---|
 | **Scope** | Per instance | Global — all instances, both apps |
 | **Match on** | Tag ID or quality profile ID | Title (case-insensitive string) |
-| **Configured in** | Filters tab | History tab (⊘ icon) or Advanced tab |
+| **Configured in** | Filters panel | Library panel (⊘ icon on History rows) |
 | **Stored in** | Instance config object | SQLite database |
 | **Appears in History** | No — removed before any record | Yes — past searches remain visible |
 | **Use when** | You want to skip a category of content by how it's tagged or profiled | You want to permanently exclude a specific title |

@@ -43,7 +43,7 @@ A confirmed successful download and import of a previously searched item. Tracke
 **Import Check Interval**
 How often (in minutes) the import check loop runs independently of the sweep schedule. Default is 120 minutes.
 
-**Intel Tab**
+**Intel Panel**
 A read-only lifetime performance dashboard. Shows Import Summary (turnaround, searches per import, pipeline breakdown), Instance Performance, Upgrade History, CF Score Health, and Exclusion Intel. All numbers are hard facts derived directly from the database. See [Intel](Intel).
 
 **Intel Aggregate**

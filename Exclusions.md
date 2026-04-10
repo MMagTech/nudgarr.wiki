@@ -14,19 +14,19 @@ Exclusions are global — they apply across all instances and both Radarr and So
 
 ## Adding exclusions
 
-Open the **History** tab, find the title you want to exclude, and click the exclusion icon in that row. The title is immediately added to the exclusions list.
+Open the **Library** panel and switch to the **History** view. Find the title you want to exclude and click the exclusion icon on that row. The title is immediately added to the exclusions list.
 
 ---
 
 ## Viewing exclusions
 
-On the History tab, click the **Exclusions** pill filter to show only exclusions. Each row shows the title, source (Manual or Auto), and when it was excluded. Click **Remove** on any row to restore the title to eligibility.
+Open the **Library** panel and switch to the **Exclusions** view. Each row shows the title, source (Manual or Auto), and when it was excluded. Click **Remove** on any row to restore the title to eligibility.
 
 ---
 
 ## Clearing exclusions in bulk
 
-The **Clear Exclusions** button at the bottom right of the History tab offers three options:
+The **Clear Exclusions** button in the Exclusions view offers three options:
 
 | Option | What it clears |
 |--------|----------------|
@@ -107,7 +107,7 @@ The Exclusions view on the History tab shows a **Source** column. Auto-excluded 
 
 ### Status bar badge
 
-The desktop status bar shows a count of unacknowledged auto-exclusions. Clicking it navigates to the History tab with the exclusions filter active and clears the badge.
+The topbar shows a count of unacknowledged auto-exclusions. Clicking it navigates to the Library panel Exclusions view and clears the badge.
 
 ### Disabled popup
 

@@ -87,9 +87,9 @@ If the same item is imported more than once (a quality upgrade after an initial 
 
 ---
 
-## The Sweep tab
+## The Sweep panel
 
-The Sweep tab shows a live view of the current or most recent sweep. The top row shows one pipeline card per active pipeline (Cutoff Unmet, Backlog, CF Score). Below that is a summary row with Sweep Health, Imports Confirmed, and Last Sweep. The bottom section is a paginated feed of items searched this sweep.
+The Sweep panel shows a live view of the current or most recent sweep. The top row shows one pipeline card per active pipeline (Cutoff Unmet, Backlog, CF Score). Below that is a summary row with Sweep Health, Imports Confirmed, and Last Sweep. The bottom section is a paginated feed of items searched this sweep.
 
 ### Pipeline cards
 
@@ -121,11 +121,11 @@ A paginated table of every item searched in the most recent sweep, with title, i
 
 ---
 
-## Cooldown and the History tab
+## Cooldown and the Library panel
 
-The **History** tab shows every search Nudgarr has triggered, most recent first. Each row includes the title, pipeline type, instance name, library added date, search count, and last searched timestamp.
+The **Library** panel's History view shows every search Nudgarr has triggered, most recent first. Each row includes the title, pipeline type, instance name, library added date, search count, and last searched timestamp.
 
-You can sort by any column and filter by title or instance. The exclusion icon on any row adds the title to the Exclusions list. The Clear Exclusions button at the bottom of the tab lets you clear auto, manual, or all exclusions in bulk.
+You can sort by any column and filter by title or instance. The exclusion icon on any row adds the title to the Exclusions list. Switch to the Exclusions view to see and manage all excluded titles, with bulk clear options for auto, manual, or all exclusions.
 
 **State retention** (default 180 days) prunes history entries older than the configured threshold. This keeps the database from growing indefinitely and also means cooldown records are eventually cleared for very old searches.
 

@@ -127,6 +127,18 @@ docker compose pull
 docker compose up -d
 ```
 
+### Upgrading to v5.0.0
+
+No config changes required. No data migration needed. Pull the new image and restart.
+
+The frontend has been completely rewritten to Alpine.js. The horizontal tab bar is replaced by a sidebar with Monitor, Configure, and System groups. History, Imports, CF Score, and Exclusions are consolidated into a single Library panel with a view switcher. New config keys (per-app CF Score toggles) are automatically written with safe defaults on first load.
+
+A hard refresh (Ctrl+Shift+R / Cmd+Shift+R) after upgrading is recommended to ensure fresh assets are loaded.
+
+### Upgrading to v4.3.0
+
+No config changes required. No data migration needed. Pull the new image and restart. New config keys are automatically written with safe defaults on first load.
+
 ### Upgrading to v4.2.0
 
 No config changes required for most settings. New config keys introduced in v4.2.0 are automatically written with safe defaults on first load:

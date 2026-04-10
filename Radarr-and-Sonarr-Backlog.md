@@ -46,11 +46,12 @@ Setting this to `0` disables the age filter — all missing items are eligible r
 Controls the order in which eligible missing items are picked for searching. Set independently for Radarr and Sonarr and independent of the Cutoff Unmet Sample Mode.
 
 | Mode | Behaviour |
-|------|-----------| 
+|------|-----------|
 | **Random** | Picks items in a random order each run (default) |
 | **Alphabetical** | Picks items sorted A to Z by title |
 | **Oldest Added** | Prioritises items added to your library first |
 | **Newest Added** | Prioritises items added most recently |
+| **Round Robin** | Picks whoever has been waiting longest since their last search. Items never searched go first in random order. |
 
 ### Grace Period (Radarr only)
 

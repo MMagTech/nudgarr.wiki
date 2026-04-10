@@ -6,7 +6,7 @@ Nudgarr uses [Apprise](https://github.com/caronc/apprise) to send push notificat
 
 ## Enabling notifications
 
-1. Open the **Notifications** tab
+1. Open the **Notifications** panel in the sidebar
 2. Toggle **Notifications Enabled** to on
 3. Enter one or more Apprise URLs (one per line)
 4. Choose which events should trigger a notification
@@ -79,7 +79,7 @@ Dune: Part Two was successfully imported via Radarr-Main.
 **Notifications aren't arriving**
 
 - Check that **Notifications Enabled** is toggled on
-- Use the **Test** button on the Notifications tab — this sends a test message immediately
+- Use the **Test** button on the Notifications panel — this sends a test message immediately
 - Verify your Apprise URL is correct for your service; refer to the Apprise wiki for the exact format
 - Check the container logs (`docker logs nudgarr`) for `[Notify]` lines — these show whether Apprise attempted delivery and whether it succeeded
 

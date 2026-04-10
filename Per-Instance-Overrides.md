@@ -16,7 +16,7 @@ When overrides are off, every instance uses the global settings. When overrides 
 
 1. Open the **Advanced** tab
 2. Under **For the Arr-tists**, toggle **Per-Instance Overrides** to on
-3. An **Overrides** tab appears in the navigation
+3. An **Overrides** panel appears in the sidebar under the Configure group
 
 ---
 
@@ -28,11 +28,14 @@ Each instance can independently override any combination of these fields. Fields
 |-------|-----------|-------------|
 | **Cooldown Hours** | Radarr + Sonarr | Minimum hours before re-searching the same item on this instance |
 | **Max Cutoff Unmet** | Radarr + Sonarr | Maximum Cutoff Unmet items to nudge per sweep for this instance. Greyed when Cutoff Unmet is disabled globally for that app. |
+| **Sample Mode** | Radarr + Sonarr | Pick order for Cutoff Unmet eligible items on this instance — see [Sample Mode](#sample-mode-and-use-global) below |
 | **Max Backlog** | Radarr + Sonarr | Maximum backlog (missing) items to nudge per sweep for this instance. Greyed when Backlog is disabled globally. |
+| **Backlog Sample Mode** | Radarr + Sonarr | Pick order for missing items on this instance. Uses the Use Global sentinel by default. |
 | **Max Missing Days** | Radarr only | Minimum age (in days) a missing item must be before it is eligible for backlog search |
-| **Sample Mode** | Radarr + Sonarr | Pick order for eligible items — see [Sample Mode](#sample-mode-and-use-global) below |
 | **Backlog Enabled** | Radarr + Sonarr | Enable or disable backlog nudges for this instance independently |
 | **CF Score Max** | Radarr + Sonarr | Maximum CF Score items to nudge per sweep for this instance. Only shown when CF Score is enabled globally. |
+| **CF Score Sample Mode** | Radarr + Sonarr | Pick order for CF Score items on this instance. Options mirror global CF Score sample modes. Only shown when CF Score is enabled. |
+| **CF Score Enabled** | Radarr + Sonarr | Enable or disable CF Score for this instance independently. Only shown when CF Score is enabled globally. |
 | **Notifications Enabled** | Radarr + Sonarr | Enable or disable sweep notifications for this instance independently |
 
 > **Note:** Sonarr instances do not have a Max Missing Days field. That filter is Radarr-only.

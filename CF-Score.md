@@ -18,11 +18,11 @@ Both Radarr and Sonarr are supported.
 
 CF Score is off by default. To enable it:
 
-1. Open the **Advanced** tab
-2. Under **Pipelines**, toggle **CF Score Scan** to on
-3. The **CF Score** tab appears in the navigation
-4. Open the CF Score tab and click **Scan Library** to build the initial index
-5. Save your CF Score Max settings on the CF Score tab and save
+1. Open the **Pipelines** panel in the sidebar
+2. Toggle **CF Score Scan** to on
+3. CF Score settings appear in the Pipelines panel; the Library panel gains a **CF Score** view
+4. Open the Library panel, switch to the **CF Score** view, and click **Scan Library** to build the initial index
+5. Save your CF Score Max settings in the Pipelines panel
 
 The pipeline remains dormant until it is explicitly enabled. No background activity runs while it is off.
 
@@ -56,13 +56,15 @@ To use CF Score with Sonarr, open Sonarr, go to Settings > Profiles, edit each q
 
 ## Settings
 
-CF Score settings live on the CF Score tab itself, not in the Settings tab.
+CF Score settings live in the **Pipelines** panel, not in the Settings panel.
 
 | Setting | Default | Description |
 |---------|---------|-------------|
 | **Radarr CF Score Max (Per Instance)** | `1` | Maximum CF Score items to nudge per Radarr instance per sweep. Minimum value is 1 — there is no all-eligible mode for CF Score. |
 | **Sonarr CF Score Max (Per Instance)** | `1` | Maximum CF Score items to nudge per Sonarr instance per sweep. Minimum value is 1. |
-| **Sync Interval (Hours)** | `24` | How often the syncer automatically re-builds the index. |
+| **Radarr Sample Mode** | `Largest Gap First` | Pick order for eligible Radarr CF Score items. Options: Largest Gap First, Round Robin, Random, Alphabetical, Oldest Added. |
+| **Sonarr Sample Mode** | `Largest Gap First` | Pick order for eligible Sonarr CF Score items. |
+| **Sync Schedule (Cron)** | `0 0 * * *` | Standard 5-field cron expression controlling when the syncer automatically rebuilds the index. Default is midnight daily. |
 
 The **Scan Library** button triggers an immediate full re-sync on all instances. Use this after initial setup or after making significant changes to your custom format rules or quality profiles.
 
@@ -70,9 +72,9 @@ The **Reset CF Index** button clears the entire index. The next sync or Scan Lib
 
 ---
 
-## The CF Score tab
+## The CF Score view
 
-The CF Score tab shows the current state of the index and the results of the most recent CF Score sweeps.
+The CF Score view is accessed from the **Library** panel via the view switcher at the top. It shows the current state of the index and the results of the most recent CF Score sweeps.
 
 ### Coverage section
 
@@ -104,7 +106,7 @@ You can filter by instance using the dropdown, search by title, and change the p
 
 ## Filters and CF Score
 
-If you have tag or profile filters configured for an instance in the Filters tab, those same filters apply to the CF Score index. Items with excluded tags or profiles are never written to the index and will not be searched by the CF Score pipeline.
+If you have tag or profile filters configured for an instance in the Filters panel, those same filters apply to the CF Score index. Items with excluded tags or profiles are never written to the index and will not be searched by the CF Score pipeline.
 
 If you change your filters, a popup appears asking whether you want to re-sync the index immediately so the filter changes take effect. You can also click **Scan Library** manually at any time.
 
@@ -118,4 +120,18 @@ CF Score and Cutoff Unmet are independent pipelines that can both be active for 
 
 ## Import history
 
-When a CF Score search leads to a confirmed import, it appears in the Imports tab with a **CF Score** type badge (amber). The upgrade history tooltip shows the quality the item was replaced from, the same as Cutoff Unmet upgrades.
+When a CF Score search leads to a confirmed import, it appears in the Library panel Imports view with a **CF Score** type badge (amber). The Passes column tooltip shows the quality the item was replaced from, the same as Cutoff Unmet upgrades.
+
+---
+
+## Per-app and per-instance controls
+
+CF Score can be toggled independently for Radarr and Sonarr without disabling the pipeline entirely.
+
+**Per-app toggles** live in the Pipelines panel under the CF Score section. Turning off Radarr CF Score disables all CF Score syncing and searching for every Radarr instance while leaving Sonarr CF Score active (and vice versa). The per-app toggle takes precedence over the master CF Score toggle — both must be on for a given app's instances to participate.
+
+**Per-instance overrides** are available in the Overrides panel when Per-Instance Overrides is enabled. Each instance card has a CF Score section with a toggle to enable or disable CF Score for that specific instance. An instance-level disable removes that instance from CF Score syncing and sweeps while all other instances continue normally.
+
+The effective enablement hierarchy is: master CF Score enabled → per-app toggle → per-instance override. All three levels must allow CF Score for an instance to participate.
+
+When an instance transitions from enabled to disabled (via any level of the hierarchy), its rows in the CF Score index are pruned automatically on the next config save.
