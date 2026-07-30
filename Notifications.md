@@ -1,6 +1,6 @@
 # Notifications (Apprise)
 
-Nudgarr uses [Apprise](https://github.com/caronc/apprise) to send push notifications. Apprise supports over 80 notification services through a unified URL syntax — the same configuration field works for Telegram, Discord, Slack, Gotify, Pushover, ntfy, and many others.
+Nudgarr uses [Apprise](https://github.com/caronc/apprise) to send push notifications. Apprise supports over 100 notification services through a unified URL syntax — the same configuration field works for Telegram, Discord, Slack, Gotify, Pushover, ntfy, and many others.
 
 ---
 
@@ -8,7 +8,7 @@ Nudgarr uses [Apprise](https://github.com/caronc/apprise) to send push notificat
 
 1. Open the **Notifications** panel in the sidebar
 2. Toggle **Notifications Enabled** to on
-3. Enter one or more Apprise URLs (one per line)
+3. Enter your Apprise URL (separate multiple URLs with commas)
 4. Choose which events should trigger a notification
 5. Save and use the **Test** button to verify delivery
 
@@ -39,7 +39,7 @@ For a full list of supported services and their URL formats, see the [Apprise wi
 
 ### Multiple notification targets
 
-To send notifications to more than one service, enter each URL on a separate line in the Apprise URL field. Nudgarr sends to all configured URLs on each triggered event.
+To send notifications to more than one service, separate the URLs with commas. The Apprise URL field is a single-line input, so commas — not line breaks — are how you add multiple targets. Nudgarr sends to all configured URLs on each triggered event.
 
 ---
 
@@ -81,12 +81,16 @@ Dune: Part Two was successfully imported via Radarr-Main.
 - Check that **Notifications Enabled** is toggled on
 - Use the **Test** button on the Notifications panel — this sends a test message immediately
 - Verify your Apprise URL is correct for your service; refer to the Apprise wiki for the exact format
-- Check the container logs (`docker logs nudgarr`) for `[Notify]` lines — these show whether Apprise attempted delivery and whether it succeeded
+- Check the container logs (`docker logs nudgarr`) for lines starting with `Notification`. Failures are logged at WARNING level (`Notification failed to send:` or `Notification error for`). Successful sends are logged at DEBUG only, so if the logs look empty set **Log Level** to `DEBUG` in Advanced before concluding nothing was attempted
 
 **Apprise URL schemes not working**
 
-Nudgarr supports non-HTTP Apprise schemes including `tgram://`, `discord://`, `slack://`, and all others. If a URL appears to be rejected, check that notifications are enabled and that the URL is entered without any surrounding whitespace.
+All Apprise schemes are supported, including `tgram://`, `discord://`, `ntfy://`, `gotify://`, and `mailto://`.
+
+**On versions before v5.0.5** the **Test** button rejected every non-HTTP scheme — only `https://` webhook URLs (such as a raw Discord webhook URL) passed its validation check. This affected the Test button only; a saved URL still delivered normally. If Test reports an invalid or disallowed URL for a scheme like `ntfy://`, upgrade to v5.0.5 or later.
+
+Desktop-only transports (`dbus://`, `gnome://`, `macosx://`) cannot work inside the container regardless of version, since the container has no desktop session.
 
 **Apprise is not available**
 
-If the container logs show `[Notify] Apprise not available`, the Apprise library was not installed in this build. File an issue on GitHub.
+If the container logs show `Apprise not installed — notification skipped`, the Apprise library was not installed in this build. File an issue on GitHub.
